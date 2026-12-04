@@ -201,6 +201,15 @@ def scene(rise, course="up", obstacles=()):
                 friction="1 .005 .0001",
             )
     for box in obstacles:
+        color = ".7 .38 .20 1"
+        if box.name.startswith("bar_"):
+            color = (
+                ".16 .64 .61 1"
+                if box.top < 0.10
+                else ".95 .60 .20 1"
+                if box.top < 0.20
+                else ".78 .28 .36 1"
+            )
         ET.SubElement(
             world,
             "geom",
@@ -208,7 +217,7 @@ def scene(rise, course="up", obstacles=()):
             type="box",
             pos=f"{(box.start + box.end) / 2} 0 {(box.top + box.bottom) / 2}",
             size=f"{(box.end - box.start) / 2} {box.half_width} {(box.top - box.bottom) / 2}",
-            rgba=".7 .38 .20 1",
+            rgba=color,
             friction="1 .005 .0001",
         )
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
@@ -300,7 +309,7 @@ def live_window(model, sensor, controller=None):
     title_font = ImageFont.load_default(size=21)
     label_font = ImageFont.load_default(size=16)
 
-    def depth_panel(width, height, full_depth, policy_depth, standing):
+    def depth_panel(width, height, full_depth, policy_depth, standing, robot_x):
         panel = Image.new("RGB", (width, height), (24, 30, 36))
         draw = ImageDraw.Draw(panel)
         margin = 14
@@ -344,6 +353,12 @@ def live_window(model, sensor, controller=None):
                     width=2,
                 )
             y += image_h + 19
+        if (
+            controller is not None
+            and getattr(controller, "course", None)
+            and controller.course.name == "bars"
+        ):
+            controller.draw_bars(draw, margin, height - 60, width - 2 * margin, robot_x)
         return np.ascontiguousarray(np.asarray(panel)[::-1]).ravel()
 
     with ExitStack() as resources:
@@ -402,7 +417,9 @@ def live_window(model, sensor, controller=None):
                 return True
             panel_w = max(1, w // 3)
             mujoco.mjr_render(mujoco.MjrRect(0, 0, w - panel_w, h), scene_view, context)
-            pixels = depth_panel(panel_w, h, full_depth, policy_depth, standing)
+            pixels = depth_panel(
+                panel_w, h, full_depth, policy_depth, standing, data.qpos[0]
+            )
             mujoco.mjr_drawPixels(
                 pixels, None, mujoco.MjrRect(w - panel_w, 0, panel_w, h), context
             )
@@ -568,7 +585,21 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
                 and not fall
             ):
                 landed = round(d.time, 3)
-            cam.lookat[:] = [x + 0.25, y, z - 0.09]
+            if (
+                obstacles
+                and obstacles[0].name.startswith("bar_")
+                and (d.time < 1.0 or getattr(args, "overview", False))
+            ):
+                span = obstacles[-1].end + 1.7
+                cam.lookat[:] = [span / 2 - 0.5, 0, 0.35]
+                cam.azimuth, cam.elevation, cam.distance = (
+                    90.0,
+                    -12.0,
+                    max(3.55, span * 1.20),
+                )
+            else:
+                cam.azimuth, cam.elevation, cam.distance = 106.0, -10.0, 3.55
+                cam.lookat[:] = [x + 0.25, y, z - 0.09]
             count += 1
             if renderer and k % 2 == 0:
                 renderer.update_scene(d, camera=cam)
@@ -589,6 +620,13 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
                     fill="white",
                 )
                 draw.text((593, 5), "Depth input", fill="white")
+                if (
+                    controller
+                    and getattr(controller, "course", None)
+                    and controller.course.name == "bars"
+                ):
+                    draw.rectangle((0, 397, 735, 447), fill=(28, 36, 44))
+                    controller.draw_bars(draw, 18, 400, 695, x)
                 writer.send(im.tobytes())
             if viewer:
                 if not viewer(

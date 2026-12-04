@@ -37,7 +37,7 @@ def trial(job):
         mode=mode,
         course=kind,
         box_height=next((b.top for b in course.boxes if b.name == "hurdle"), None),
-        passed=r["success"],
+        passed=r.get("strict_success", r["success"]),
         completed=r["completed"],
         fallen=r["fallen"],
         contacts=r["contacts"],

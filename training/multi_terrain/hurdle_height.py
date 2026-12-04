@@ -7,14 +7,16 @@ from scipy.ndimage import find_objects, label
 
 class DepthHeightMargin:
     def __init__(self, margin_m):
-        if not np.isfinite(margin_m) or not 0 < margin_m <= 0.25:
-            raise ValueError("Depth height margin must be in (0, 0.25] m")
+        if not np.isfinite(margin_m) or not 0 <= margin_m <= 0.25:
+            raise ValueError("Depth height margin must be in [0, 0.25] m")
         self.margin = margin_m
         self.observed_frames = 0
         self.max_changed_pixels = 0
         self.rays = None
+        self.observation = None
 
     def __call__(self, depth, up, camera):
+        self.observation = None
         if self.rays is None:
             self.rays = (camera.dirs * camera.norm[:, None]).reshape(*depth.shape, 3)
             # Invert P = d * (ray00 + u * ray_du + v * ray_dv).
@@ -28,17 +30,18 @@ class DepthHeightMargin:
         height = (self.rays @ up) * depth
         # Fit the support level to the lower tail of valid body-frame returns.
         floor = np.percentile(height[valid], 12)
-        floor_points = valid & (np.abs(height - floor) < 0.014)
+        floor_points = valid & (np.abs(height - floor) < 0.002)
         if floor_points.sum() < 30:
             return depth
         floor = np.median(height[floor_points])
         height = height - floor
-        mask = valid & (height >= 0.021) & (height <= 0.105)
+        mask = valid & (height >= 0.001) & (height <= 0.301)
         components, count = label(mask, np.ones((3, 3), dtype=bool))
         if not count:
             return depth
         support = np.where(floor_points, depth, 0).max(axis=0)
         selected = np.zeros_like(mask)
+        estimates = []
         for index, (rows, cols) in enumerate(find_objects(components), 1):
             if cols.stop - cols.start < 9:
                 continue
@@ -53,13 +56,25 @@ class DepthHeightMargin:
             columns = np.unique(cc)
             row_depth = np.full(depth.shape[1], np.inf)
             np.minimum.at(row_depth, cc, depth[rr, cc])
-            taller = valid[:, columns] & (height[:, columns] > 0.11)
+            taller = valid[:, columns] & (height[:, columns] > 0.305)
             adjacent = np.abs(depth[:, columns] - row_depth[columns]) < 0.27
             if np.mean(np.any(taller & adjacent, axis=0)) >= 0.25:
                 continue
             selected[rr, cc] = True
+            # Relative forward range in the horizontal torso frame, before inflation.
+            forward = np.array([1.0, 0.0, 0.0]) - up * up[0]
+            forward /= np.linalg.norm(forward).clip(0.01)
+            points = self.rays[rr, cc] * depth[rr, cc, None] + camera.offset
+            estimates.append(
+                (
+                    float(np.median(points @ forward)),
+                    float(np.quantile(height[rr, cc], 0.97)),
+                )
+            )
+        if estimates:
+            self.observation = min(estimates)
         v, u = np.nonzero(selected)
-        if not len(u):
+        if not len(u) or self.margin == 0:
             return depth
         # Extrude the observed surface along gravity-up. Z-buffer in optical depth.
         # Samples overlap at G1's camera resolution for the supported range.
@@ -101,6 +116,10 @@ class FootClearance:
         self.peak_time = np.zeros(2)
         self.peak_x = np.zeros(2)
         self.first_contact = {}
+        self.previous_tail = np.full(2, -np.inf)
+        self.crossed_in_lane = np.zeros(2, dtype=bool)
+        self.passed_at = None
+        self.approached = False
         self.names = {
             int(i): side for ids, side in zip(self.ids, ("left", "right")) for i in ids
         }
@@ -128,9 +147,23 @@ class FootClearance:
         if abs(d.qpos[0] - self.center) > 0.9:
             return
         pos = d.geom_xpos[self.ids]
+        self.approached = True
         direction = d.geom_xmat[self.ids].reshape(2, 7, 3, 3)[..., 2]
         halfaxis = self.halves * direction
         a, b = pos - halfaxis, pos + halfaxis
+        tail = (np.minimum(a[:, :, 0], b[:, :, 0]) - self.radius).min(axis=1)
+        inside = (np.maximum(np.abs(a[:, :, 1]), np.abs(b[:, :, 1])) + self.radius).max(
+            axis=1
+        ) < self.box.half_width
+        crossed = (self.previous_tail <= self.box.end) & (tail > self.box.end)
+        self.crossed_in_lane[crossed] = inside[crossed]
+        self.previous_tail = tail
+        if (
+            self.passed_at is None
+            and self.crossed_in_lane.all()
+            and np.all(tail > self.box.end)
+        ):
+            self.passed_at = float(d.time)
         near = (abs(pos[:, :, 0].mean(axis=1) - self.center) < 0.23) & (
             np.abs(pos[:, :, 1]).max(axis=1) < self.box.half_width - 0.03
         )

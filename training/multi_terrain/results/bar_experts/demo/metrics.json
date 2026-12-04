@@ -1,0 +1,253 @@
+{
+  "straight_feedback": true,
+  "course": "up-down",
+  "max_abs_y_m": 0.24884086674945893,
+  "rms_y_m": 0.09283416348958343,
+  "final_yaw_deg": 2.3220133406583,
+  "max_abs_yaw_deg": 9.18879643816854,
+  "descending_treads_contacted": [],
+  "both_feet_landed_s": null,
+  "simulated_seconds": 18.28,
+  "control_steps": 914,
+  "forward_m": 11.941,
+  "lateral_m": -0.063,
+  "pelvis_rise_m": 0.012,
+  "max_torso_tilt_deg": 15.71,
+  "fallen": false,
+  "both_feet_contacted_top_together": false,
+  "first_two_foot_top_contact_s": null,
+  "steps_contacted": {
+    "left": [],
+    "right": []
+  },
+  "riser_m": 0.0,
+  "tread_m": 0.3,
+  "steps": 0,
+  "command_m_s": 0.5,
+  "control_hz": 50,
+  "physics_hz": 500,
+  "bars": [
+    {
+      "name": "bar_01",
+      "height_cm": 5.0,
+      "start_m": 2.051056502427287,
+      "end_m": 2.1413367045755898,
+      "approached": true,
+      "passed": true,
+      "passed_at_s": 4.863999999999686,
+      "clean": false,
+      "score": 1.0,
+      "contact_samples": 88,
+      "child_frames": {
+        "low": 54
+      },
+      "feet": {
+        "left": {
+          "min_over_bar_center_m": 0.15704642122788265,
+          "peak_sole_height_near_bar_m": 0.20773215842313988,
+          "peak_time_s": 4.343999999999744,
+          "foot_center_x_from_front_at_peak_m": -0.019990293505574908,
+          "first_contact": null
+        },
+        "right": {
+          "min_over_bar_center_m": 0.0526925365999915,
+          "peak_sole_height_near_bar_m": 0.17017673229810365,
+          "peak_time_s": 4.877999999999685,
+          "foot_center_x_from_front_at_peak_m": 0.2070359612149124,
+          "first_contact": {
+            "time_s": 4.745999999999699,
+            "x_m": 2.0512615078689094,
+            "height_m": 0.03451816463392909,
+            "abs_vertical_normal": 0.0,
+            "foot_point_vertical_velocity_m_s": 0.4991025027518541
+          }
+        }
+      }
+    },
+    {
+      "name": "bar_02",
+      "height_cm": 21.0,
+      "start_m": 3.674955450382053,
+      "end_m": 3.7362093931392764,
+      "approached": true,
+      "passed": true,
+      "passed_at_s": 6.675999999999487,
+      "clean": false,
+      "score": 1.0,
+      "contact_samples": 29,
+      "child_frames": {
+        "low": 4,
+        "high": 42
+      },
+      "feet": {
+        "left": {
+          "min_over_bar_center_m": 0.03577073518077667,
+          "peak_sole_height_near_bar_m": 0.25178003146356986,
+          "peak_time_s": 6.121999999999548,
+          "foot_center_x_from_front_at_peak_m": 0.014986083315623677,
+          "first_contact": null
+        },
+        "right": {
+          "min_over_bar_center_m": 0.013199947102539161,
+          "peak_sole_height_near_bar_m": 0.22320521728317444,
+          "peak_time_s": 6.635999999999491,
+          "foot_center_x_from_front_at_peak_m": -0.004275425943807587,
+          "first_contact": null
+        }
+      }
+    },
+    {
+      "name": "bar_03",
+      "height_cm": 14.0,
+      "start_m": 5.610883982006758,
+      "end_m": 5.712824122834842,
+      "approached": true,
+      "passed": true,
+      "passed_at_s": 9.091999999999706,
+      "clean": false,
+      "score": 1.0,
+      "contact_samples": 1375,
+      "child_frames": {
+        "mid": 45
+      },
+      "feet": {
+        "left": {
+          "min_over_bar_center_m": 0.026830176244807907,
+          "peak_sole_height_near_bar_m": 0.18345904891566922,
+          "peak_time_s": 9.087999999999704,
+          "foot_center_x_from_front_at_peak_m": 0.16254363605332234,
+          "first_contact": {
+            "time_s": 8.069999999999364,
+            "x_m": 5.6115460668311945,
+            "height_m": 0.13944353876372273,
+            "abs_vertical_normal": 0.6434022025114091,
+            "foot_point_vertical_velocity_m_s": -0.4407237229237696
+          }
+        },
+        "right": {
+          "min_over_bar_center_m": 0.023020521617457324,
+          "peak_sole_height_near_bar_m": 0.2064375405092736,
+          "peak_time_s": 8.80399999999961,
+          "foot_center_x_from_front_at_peak_m": -0.014661502395090231,
+          "first_contact": {
+            "time_s": 8.479999999999501,
+            "x_m": 5.611470673501824,
+            "height_m": 0.11016131886788796,
+            "abs_vertical_normal": 0.0,
+            "foot_point_vertical_velocity_m_s": -0.3494212483664272
+          }
+        }
+      }
+    }
+  ],
+  "bar_score": 3.0,
+  "clean_bars": 0,
+  "passed_bars": 3,
+  "strict_success": false,
+  "child_switches": [
+    [
+      3.8,
+      0
+    ],
+    [
+      5.0,
+      null
+    ],
+    [
+      5.7,
+      0
+    ],
+    [
+      5.78,
+      2
+    ],
+    [
+      6.8,
+      null
+    ],
+    [
+      7.8,
+      1
+    ],
+    [
+      8.7,
+      null
+    ]
+  ],
+  "terrain": "bars",
+  "mode": "learned",
+  "success": true,
+  "contacts": {
+    "bar_01": 88,
+    "bar_02": 29,
+    "bar_03": 1375
+  },
+  "contact_bodies": {
+    "right_ankle_roll_link": 220,
+    "right_knee_link": 55,
+    "left_ankle_roll_link": 1160,
+    "left_knee_link": 57
+  },
+  "completed": [
+    "bar_01",
+    "bar_02",
+    "bar_03"
+  ],
+  "head_clearance_m": {},
+  "switches": [
+    [
+      3.8,
+      "step_over"
+    ],
+    [
+      5.0,
+      "walk"
+    ],
+    [
+      5.7,
+      "step_over"
+    ],
+    [
+      6.8,
+      "walk"
+    ],
+    [
+      7.8,
+      "step_over"
+    ],
+    [
+      8.7,
+      "walk"
+    ]
+  ],
+  "route_accuracy": 0.9537037037037037,
+  "geometry": [
+    {
+      "name": "bar_01",
+      "start": 2.051056502427287,
+      "end": 2.1413367045755898,
+      "bottom": 0.0,
+      "top": 0.05,
+      "half_width": 1.2
+    },
+    {
+      "name": "bar_02",
+      "start": 3.674955450382053,
+      "end": 3.7362093931392764,
+      "bottom": 0.0,
+      "top": 0.21,
+      "half_width": 1.2
+    },
+    {
+      "name": "bar_03",
+      "start": 5.610883982006758,
+      "end": 5.712824122834842,
+      "bottom": 0.0,
+      "top": 0.14,
+      "half_width": 1.2
+    }
+  ],
+  "visual_height_margin_m": 0.03,
+  "inflated_depth_frames": 397,
+  "max_changed_depth_pixels": 306
+}

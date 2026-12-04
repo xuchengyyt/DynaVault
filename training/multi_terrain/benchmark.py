@@ -30,7 +30,10 @@ def episode(job):
 
     checkpoint, mode, kind, seed = job
     net = policy(checkpoint) if mode != "baseline" else None
-    out, _ = run(replace(make_course(kind, seed), speed=0.5), mode, net)
+    out, _ = run(
+        replace(make_course(kind, seed), speed=0.5), mode, net, height_margin=0.0
+    )
+    out["success"] = out.get("strict_success", out["success"])
     return dict(checkpoint=checkpoint.name, seed=seed, **out)
 
 

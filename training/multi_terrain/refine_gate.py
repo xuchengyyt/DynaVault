@@ -30,7 +30,7 @@ def collect(job):
     if dest.exists():
         return
     course = replace(make_course(kind, seed), speed=0.5)
-    _, roll = run(course, "learned", cached(path), collect=True)
+    _, roll = run(course, "learned", cached(path), collect=True, height_margin=0.0)
     np.savez_compressed(dest, **{k: roll[k] for k in ("label", "gate")})
 
 

@@ -1,0 +1,279 @@
+{
+  "training_transitions": 10930,
+  "validation_horizon_24_root_error_m": 0.029106630012392998,
+  "starts_per_height": [
+    678,
+    825,
+    810
+  ],
+  "updates": [
+    {
+      "low": {
+        "Policy/reward": 7.059967517852783,
+        "Policy/grad_norm": 28.364681243896484,
+        "Policy/value_function": 3.6878957748413086
+      },
+      "pooled_low": {
+        "Policy/reward": 7.056653022766113,
+        "Policy/grad_norm": 28.345233917236328,
+        "Policy/value_function": 3.687129259109497
+      },
+      "mid": {
+        "Policy/reward": 6.253118991851807,
+        "Policy/grad_norm": 21.796031951904297,
+        "Policy/value_function": 2.9237165451049805
+      },
+      "pooled_mid": {
+        "Policy/reward": 6.941464900970459,
+        "Policy/grad_norm": 19.271957397460938,
+        "Policy/value_function": 2.9260759353637695
+      },
+      "high": {
+        "Policy/reward": 4.45013952255249,
+        "Policy/grad_norm": 22.536787033081055,
+        "Policy/value_function": 1.5102717876434326
+      },
+      "pooled_high": {
+        "Policy/reward": 5.5146331787109375,
+        "Policy/grad_norm": 23.89069175720215,
+        "Policy/value_function": 1.4369463920593262
+      }
+    },
+    {
+      "high": {
+        "Policy/reward": 4.840147018432617,
+        "Policy/grad_norm": 18.716033935546875,
+        "Policy/value_function": 1.2700121402740479
+      },
+      "pooled_high": {
+        "Policy/reward": 6.115490913391113,
+        "Policy/grad_norm": 20.362701416015625,
+        "Policy/value_function": 1.2375097274780273
+      },
+      "low": {
+        "Policy/reward": 8.171960830688477,
+        "Policy/grad_norm": 20.284412384033203,
+        "Policy/value_function": 3.7825498580932617
+      },
+      "pooled_low": {
+        "Policy/reward": 10.184486389160156,
+        "Policy/grad_norm": 22.075719833374023,
+        "Policy/value_function": 3.333287239074707
+      },
+      "mid": {
+        "Policy/reward": 6.899353504180908,
+        "Policy/grad_norm": 19.152198791503906,
+        "Policy/value_function": 2.8949432373046875
+      },
+      "pooled_mid": {
+        "Policy/reward": 9.839910507202148,
+        "Policy/grad_norm": 19.449094772338867,
+        "Policy/value_function": 2.3822274208068848
+      }
+    },
+    {
+      "mid": {
+        "Policy/reward": 7.467077732086182,
+        "Policy/grad_norm": 24.97314453125,
+        "Policy/value_function": 2.6700384616851807
+      },
+      "pooled_mid": {
+        "Policy/reward": 10.934249877929688,
+        "Policy/grad_norm": 19.44551658630371,
+        "Policy/value_function": 2.460146188735962
+      },
+      "high": {
+        "Policy/reward": 6.063873291015625,
+        "Policy/grad_norm": 23.490394592285156,
+        "Policy/value_function": 1.80635404586792
+      },
+      "pooled_high": {
+        "Policy/reward": 10.055256843566895,
+        "Policy/grad_norm": 22.005462646484375,
+        "Policy/value_function": 2.6513569355010986
+      },
+      "low": {
+        "Policy/reward": 9.312772750854492,
+        "Policy/grad_norm": 17.985492706298828,
+        "Policy/value_function": 3.857746124267578
+      },
+      "pooled_low": {
+        "Policy/reward": 14.286980628967285,
+        "Policy/grad_norm": 20.92082977294922,
+        "Policy/value_function": 3.0425784587860107
+      }
+    },
+    {
+      "low": {
+        "Policy/reward": 9.710851669311523,
+        "Policy/grad_norm": 23.156757354736328,
+        "Policy/value_function": 3.455183506011963
+      },
+      "pooled_low": {
+        "Policy/reward": 15.105855941772461,
+        "Policy/grad_norm": 27.498981475830078,
+        "Policy/value_function": 2.799628257751465
+      },
+      "mid": {
+        "Policy/reward": 8.33401870727539,
+        "Policy/grad_norm": 29.303163528442383,
+        "Policy/value_function": 2.733508586883545
+      },
+      "pooled_mid": {
+        "Policy/reward": 14.873411178588867,
+        "Policy/grad_norm": 26.264684677124023,
+        "Policy/value_function": 3.2185115814208984
+      },
+      "high": {
+        "Policy/reward": 6.761443614959717,
+        "Policy/grad_norm": 28.057479858398438,
+        "Policy/value_function": 1.5468192100524902
+      },
+      "pooled_high": {
+        "Policy/reward": 13.72053337097168,
+        "Policy/grad_norm": 51.096038818359375,
+        "Policy/value_function": 2.9708352088928223
+      }
+    },
+    {
+      "high": {
+        "Policy/reward": 7.351002216339111,
+        "Policy/grad_norm": 17.102710723876953,
+        "Policy/value_function": 1.9272372722625732
+      },
+      "pooled_high": {
+        "Policy/reward": 13.733013153076172,
+        "Policy/grad_norm": 34.373565673828125,
+        "Policy/value_function": 4.488931655883789
+      },
+      "low": {
+        "Policy/reward": 10.33495807647705,
+        "Policy/grad_norm": 26.29293441772461,
+        "Policy/value_function": 3.1636855602264404
+      },
+      "pooled_low": {
+        "Policy/reward": 18.502859115600586,
+        "Policy/grad_norm": 30.76266860961914,
+        "Policy/value_function": 2.712040424346924
+      },
+      "mid": {
+        "Policy/reward": 9.291027069091797,
+        "Policy/grad_norm": 28.50299072265625,
+        "Policy/value_function": 2.5698890686035156
+      },
+      "pooled_mid": {
+        "Policy/reward": 19.024620056152344,
+        "Policy/grad_norm": 28.48626708984375,
+        "Policy/value_function": 1.7257587909698486
+      }
+    },
+    {
+      "mid": {
+        "Policy/reward": 10.219583511352539,
+        "Policy/grad_norm": 16.988082885742188,
+        "Policy/value_function": 3.2608261108398438
+      },
+      "pooled_mid": {
+        "Policy/reward": 19.29517364501953,
+        "Policy/grad_norm": 32.1893424987793,
+        "Policy/value_function": 4.886805534362793
+      },
+      "high": {
+        "Policy/reward": 7.762226581573486,
+        "Policy/grad_norm": 53.97587966918945,
+        "Policy/value_function": 1.578123927116394
+      },
+      "pooled_high": {
+        "Policy/reward": 15.402904510498047,
+        "Policy/grad_norm": 36.376976013183594,
+        "Policy/value_function": 4.49979829788208
+      },
+      "low": {
+        "Policy/reward": 11.474865913391113,
+        "Policy/grad_norm": 20.769838333129883,
+        "Policy/value_function": 3.408022880554199
+      },
+      "pooled_low": {
+        "Policy/reward": 22.743038177490234,
+        "Policy/grad_norm": 80.1270980834961,
+        "Policy/value_function": 2.631222724914551
+      }
+    },
+    {
+      "low": {
+        "Policy/reward": 12.555492401123047,
+        "Policy/grad_norm": 17.698993682861328,
+        "Policy/value_function": 3.45998215675354
+      },
+      "pooled_low": {
+        "Policy/reward": 24.93227767944336,
+        "Policy/grad_norm": 36.70478820800781,
+        "Policy/value_function": 2.970818042755127
+      },
+      "mid": {
+        "Policy/reward": 11.7440824508667,
+        "Policy/grad_norm": 25.735145568847656,
+        "Policy/value_function": 2.6993660926818848
+      },
+      "pooled_mid": {
+        "Policy/reward": 25.57988739013672,
+        "Policy/grad_norm": 23.928821563720703,
+        "Policy/value_function": 2.6114370822906494
+      },
+      "high": {
+        "Policy/reward": 8.468653678894043,
+        "Policy/grad_norm": 20.22063446044922,
+        "Policy/value_function": 1.768417477607727
+      },
+      "pooled_high": {
+        "Policy/reward": 19.34062957763672,
+        "Policy/grad_norm": 127.01460266113281,
+        "Policy/value_function": 10.200540542602539
+      }
+    },
+    {
+      "high": {
+        "Policy/reward": 9.541401863098145,
+        "Policy/grad_norm": 15.038501739501953,
+        "Policy/value_function": 2.4281327724456787
+      },
+      "pooled_high": {
+        "Policy/reward": 19.83014678955078,
+        "Policy/grad_norm": 32.761741638183594,
+        "Policy/value_function": 7.159783840179443
+      },
+      "low": {
+        "Policy/reward": 13.27343463897705,
+        "Policy/grad_norm": 107.80854034423828,
+        "Policy/value_function": 3.0107414722442627
+      },
+      "pooled_low": {
+        "Policy/reward": 26.48276138305664,
+        "Policy/grad_norm": 35.455135345458984,
+        "Policy/value_function": 3.5117225646972656
+      },
+      "mid": {
+        "Policy/reward": 12.834829330444336,
+        "Policy/grad_norm": 25.128263473510742,
+        "Policy/value_function": 2.6769206523895264
+      },
+      "pooled_mid": {
+        "Policy/reward": 26.83135986328125,
+        "Policy/grad_norm": 26.384021759033203,
+        "Policy/value_function": 3.7618892192840576
+      }
+    }
+  ],
+  "horizon": 32,
+  "height_edges_cm": [
+    10,
+    20
+  ],
+  "seed": 5741,
+  "parameter_delta_l2": [
+    0.29778680205345154,
+    0.2766984701156616,
+    0.259364515542984,
+    0.5231064558029175
+  ]
+}

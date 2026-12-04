@@ -77,7 +77,7 @@ class Log:
 
 
 class MultiRunner(Runner):
-    def __init__(self, directory, out, rounds):
+    def __init__(self, directory, out, rounds, dynamics_checkpoint=None):
         self.out = out
         self.round = 0
         self.env = NS(num_envs=1, reset=lambda: None)
@@ -95,6 +95,8 @@ class MultiRunner(Runner):
         )
         dyn = v1["dynamics"]
         dyn["mlp.0.weight"] = torch.nn.functional.pad(dyn["mlp.0.weight"], (0, 11))
+        if dynamics_checkpoint is not None:
+            dyn = torch.load(dynamics_checkpoint, weights_only=True)["dynamics"]
         self.dynamics.load_state_dict(dyn)
         self._wm = WorldModel(self._representation, self.dynamics, nn.Identity(), 3, 29)
         schema = {
@@ -241,6 +243,7 @@ class MultiRunner(Runner):
             collect=True,
             noise=0.035,
             seed=seed,
+            height_margin=0.0,
         )
         x, y = self.insert(e)
         self.heads.fit(

@@ -17,7 +17,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "training/official_supermimic"))
 from observations import Recorder, sim
 from stair_rollout import Sensors, amp_windows
-from courses import make_course, SKILLS
+from courses import make_course, make_bars, SKILLS
 from hurdle_height import DepthHeightMargin, FootClearance
 
 V1 = ROOT / "training/official_supermimic/results/hiking_actor.onnx"
@@ -74,10 +74,49 @@ class Rollout:
         self.route_changes = []
         self.clearances = {}
         self.finished = set()
+        self.child = None
+        self.child_switches = []
+        self.bar_votes = defaultdict(Counter)
+        self.camera_filter = None
 
     @property
     def display_name(self):
-        return self.mode.upper() + " | " + SKILLS[self.last_skill].upper()
+        child = "" if self.child is None else "/" + ("LOW", "MID", "HIGH")[self.child]
+        passed = (
+            f" | bars {sum(v.passed_at is not None for v in self.monitors.values())}/{len(self.monitors)}"
+            if self.monitors
+            else ""
+        )
+        return (
+            self.mode.upper() + " | " + SKILLS[self.last_skill].upper() + child + passed
+        )
+
+    def draw_bars(self, draw, left, top, width, robot_x):
+        span = self.course.boxes[-1].end + 1.0
+        base = top + 29
+        draw.line((left, base, left + width, base), fill="#98a4aa")
+        for gid, mon in self.monitors.items():
+            box = self.obs_ids[gid]
+            x = left + width * box.start / span
+            color = (
+                "#37b7aa"
+                if box.top < 0.1
+                else "#efa140"
+                if box.top < 0.2
+                else "#de5973"
+            )
+            draw.rectangle(
+                (x - 3, base - max(2, box.top * 72), x + 3, base), fill=color
+            )
+            marker = "+" if mon.passed_at is not None else ""
+            draw.text(
+                (x, base + 1),
+                f"{100 * box.top:.1f}".removesuffix(".0") + marker,
+                anchor="mt",
+                fill="white",
+            )
+        x = left + np.clip(robot_x / span, 0, 1) * width
+        draw.polygon(((x - 4, top), (x + 4, top), (x, top + 7)), fill="white")
 
     def start(self, m, d, walk):
         import onnxruntime as ort
@@ -86,14 +125,11 @@ class Rollout:
             str(V1), walk.options, providers=["CPUExecutionProvider"]
         )
         self.obs_ids = {m.geom(b.name).id: b for b in self.course.boxes}
-        self.hurdle = next(
-            (gid for gid, box in self.obs_ids.items() if box.name == "hurdle"), None
-        )
-        self.foot_clearance = (
-            FootClearance(m, self.obs_ids[self.hurdle])
-            if self.hurdle is not None
-            else None
-        )
+        self.monitors = {
+            gid: FootClearance(m, box)
+            for gid, box in self.obs_ids.items()
+            if not box.bottom
+        }
         self.head = m.geom("head_collision").id
         self.feet = [m.site(side + "_foot").id for side in ("left", "right")]
         self.offset = np.zeros(29, np.float32)
@@ -133,6 +169,29 @@ class Rollout:
             skill, residual, self.hidden = self.network.infer(
                 x, feat, self.hidden, label if self.mode == "oracle" else None
             )
+            if hasattr(self.network, "select_child"):
+                observation = (
+                    self.camera_filter.observation
+                    if self.camera_filter is not None
+                    else None
+                )
+                actual = (
+                    self.course.local_bar(d.qpos[0]) if self.mode == "oracle" else None
+                )
+                residual, child = self.network.select_child(
+                    x,
+                    skill,
+                    residual,
+                    observation,
+                    actual.top if actual else None,
+                    obs["velocity_commands"][0],
+                    actual.start - d.qpos[0] if actual else None,
+                )
+                if child != self.child:
+                    self.child_switches.append([round(float(d.time), 2), child])
+                self.child = child
+                if child is not None and label == 3:
+                    self.bar_votes[self.course.local_bar(d.qpos[0]).name][child] += 1
         elif self.mode == "teacher":
             skill, residual = label, teacher_residual(label, policy, obs)
         else:
@@ -155,6 +214,7 @@ class Rollout:
                 label=label,
             ).items():
                 self.rows[k].append(v)
+            self.rows["ctx"].append(self.course.context(d.qpos[0]))
             self.record_args = (act, obs["actions"], obs["velocity_commands"])
         self.rows["pred"].append(skill)
         self.rows["truth"].append(label)
@@ -166,8 +226,8 @@ class Rollout:
             s.acc = (d.qvel[s.qv] - self.last_vel[s.qv]) * s.sign / m.opt.timestep
             self.last_vel = d.qvel.copy()
             s.contact_step(d)
-        if self.foot_clearance is not None:
-            self.foot_clearance.update(d)
+        for monitor in self.monitors.values():
+            monitor.update(d)
         for contact in d.contact:
             if contact.efc_address < 0:
                 continue
@@ -177,8 +237,8 @@ class Rollout:
             ):
                 if a in self.obs_ids and m.geom_bodyid[b] != 0:
                     self.contacts[self.obs_ids[a].name] += 1
-                    if a == self.hurdle:
-                        self.foot_clearance.contact(m, d, b, contact)
+                    if a in self.monitors:
+                        self.monitors[a].contact(m, d, b, contact)
                     self.contact_bodies[m.body(m.geom_bodyid[b]).name] += 1
         for b in self.course.boxes:
             if b.bottom:
@@ -208,7 +268,6 @@ class Rollout:
             depth=np.asarray(self.rec.frames, np.float32),
             sensor=np.asarray(self.rec.targets, np.float32),
             amp=amp_windows(e["amp"]),
-            ctx=np.tile(self.course.context(), (len(e["x"]), 1)),
         )
         return e
 
@@ -224,14 +283,22 @@ def run(
     video=False,
     output=None,
     controller=None,
-    height_margin=0.0,
+    height_margin=0.03,
+    overview=False,
 ):
     runner = (
         controller
         if controller is not None
         else Rollout(course, mode, network, noise, seed, collect)
     )
-    inflation = DepthHeightMargin(height_margin) if height_margin else None
+    inflation = (
+        DepthHeightMargin(height_margin)
+        if height_margin or hasattr(network, "select_child")
+        else None
+    )
+    runner.camera_filter = inflation
+    if network is not None and hasattr(network, "reset_child"):
+        network.reset_child()
     with TemporaryDirectory() as tmp:
         dest = Path(output or tmp)
         with redirect_stdout(io.StringIO()):
@@ -242,6 +309,7 @@ def run(
                     straight=True,
                     speed=course.speed,
                     seconds=course.seconds,
+                    overview=overview,
                     live=live,
                     video=video,
                     output=dest,
@@ -259,13 +327,52 @@ def run(
         and (not course.rise or out["both_feet_landed_s"] is not None)
         and out["forward_m"] > (max((b.end for b in course.boxes), default=1.0) + 0.35)
     )
+    strict_success = bool(success)
+    bars = []
+    for gid, monitor in runner.monitors.items():
+        box = runner.obs_ids[gid]
+        passed = monitor.passed_at is not None
+        clean = passed and not runner.contacts[box.name]
+        votes = runner.bar_votes[box.name]
+        bars.append(
+            dict(
+                name=box.name,
+                height_cm=round(100 * box.top, 3),
+                start_m=box.start,
+                end_m=box.end,
+                approached=monitor.approached,
+                passed=passed,
+                passed_at_s=monitor.passed_at,
+                clean=clean,
+                score=float(passed) + 0.25 * clean,
+                contact_samples=runner.contacts[box.name],
+                child_frames={("low", "mid", "high")[k]: n for k, n in votes.items()},
+                feet=monitor.report(),
+            )
+        )
+    if bars:
+        roofs = [b for b in course.boxes if b.bottom]
+        success = all(b["passed"] for b in bars) and all(
+            b.name in runner.finished and runner.contacts[b.name] == 0 for b in roofs
+        )
+        out.update(
+            bars=bars,
+            bar_score=sum(b["score"] for b in bars),
+            clean_bars=sum(b["clean"] for b in bars),
+            passed_bars=sum(b["passed"] for b in bars),
+            strict_success=strict_success,
+            child_switches=runner.child_switches,
+        )
     out.update(
         terrain=course.name,
         mode=mode,
         success=bool(success),
         contacts=dict(runner.contacts),
         contact_bodies=dict(runner.contact_bodies),
-        completed=sorted(runner.finished),
+        completed=sorted(
+            {b.name for b in course.boxes if b.bottom and b.name in runner.finished}
+            | {b["name"] for b in bars if b["passed"]}
+        ),
         head_clearance_m=runner.clearances,
         switches=runner.route_changes,
         route_accuracy=float(
@@ -273,8 +380,8 @@ def run(
         ),
         geometry=[vars(b) for b in course.boxes],
     )
-    if runner.foot_clearance is not None:
-        out["hurdle_foot_clearance"] = runner.foot_clearance.report()
+    if len(bars) == 1:
+        out["hurdle_foot_clearance"] = bars[0]["feet"]
     if inflation is not None:
         out["visual_height_margin_m"] = height_margin
         out["inflated_depth_frames"] = inflation.observed_frames
@@ -287,7 +394,12 @@ def run(
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--course", default="step-duck")
-    p.add_argument("--seed", type=int, default=97)
+    p.add_argument("--seed", type=int)
+    p.add_argument(
+        "--demo-bars",
+        action="store_true",
+        help="Replay the recorded multi-height layout",
+    )
     p.add_argument(
         "--speed", type=float, help="Override the course forward command in m/s"
     )
@@ -299,15 +411,35 @@ if __name__ == "__main__":
     p.add_argument(
         "--hurdle-height-margin",
         type=float,
-        default=0.0,
+        default=0.03,
         metavar="METERS",
         help="Add a visual height margin to observed low obstacles (0 to 0.25 m)",
     )
-    p.add_argument("--checkpoint", type=Path, default=HERE / "results/policy.pt")
+    p.add_argument(
+        "--bar-heights-cm",
+        nargs="+",
+        type=float,
+        help="Ordered physical heights for the bars course",
+    )
+    p.add_argument(
+        "--checkpoint", type=Path, default=HERE / "results/bar_experts/policy.pt"
+    )
     p.add_argument("--output", type=Path)
+    p.add_argument("--overview", action="store_true", help="Keep all bars in view")
     p.add_argument("--live", action="store_true")
     p.add_argument("--video", action="store_true")
     a = p.parse_args()
+    if a.demo_bars:
+        demo = json.loads((HERE / "results/bar_experts/evaluation.json").read_text())[
+            "demo"
+        ]
+        a.course = "bars"
+        if a.seed is None:
+            a.seed = demo["seed"]
+        if a.bar_heights_cm is None:
+            a.bar_heights_cm = demo["heights"]
+    if a.seed is None:
+        a.seed = 97
     if not 0 <= a.hurdle_height_margin <= 0.25:
         p.error("--hurdle-height-margin must be in [0,0.25] m")
     net = None
@@ -319,7 +451,16 @@ if __name__ == "__main__":
         net = load_policy(a.checkpoint)
     if a.video and not a.output:
         p.error("--video requires --output")
-    course = make_course(a.course, a.seed)
+    if a.bar_heights_cm and a.course != "bars":
+        p.error("--bar-heights-cm requires --course bars")
+    try:
+        course = (
+            make_bars(a.seed, a.bar_heights_cm)
+            if a.course == "bars"
+            else make_course(a.course, a.seed)
+        )
+    except ValueError as exc:
+        p.error(str(exc))
     if a.speed is not None:
         if not 0 < a.speed <= 1:
             p.error("--speed must be in (0,1] m/s")
@@ -332,5 +473,6 @@ if __name__ == "__main__":
         video=a.video,
         output=a.output,
         height_margin=a.hurdle_height_margin,
+        overview=a.overview,
     )
     print(json.dumps(out, indent=2))

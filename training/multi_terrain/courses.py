@@ -61,16 +61,54 @@ class Course:
                 return (6 if box.end - box.start < 0.5 else 7) if box.bottom else 3
         return 0
 
-    def context(self):
+    def local_bar(self, x):
+        bars = [box for box in self.boxes if box.bottom == 0.0]
+        return next((b for b in bars if x < b.end + 0.45), bars[-1] if bars else None)
+
+    def context(self, x=None):
         # Shared by the simulator and imagination. First three are Hiking's v1 context.
         ctx = [self.rise, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        if x is None and sum(b.bottom == 0 for b in self.boxes) > 1:
+            raise ValueError(
+                "A multi-bar course needs the current position for local geometry"
+            )
+        active = self.local_bar(x) if x is not None else None
         for box in self.boxes:
+            if x is not None and not box.bottom and box != active:
+                continue
             offset = 6 if box.bottom else 3
             ctx[offset : offset + 3] = [box.start, box.end, box.bottom or box.top]
         return np.asarray(ctx, dtype=np.float32)
 
 
+def make_bars(seed, heights_cm=None):
+    rng = np.random.default_rng(seed)
+    if heights_cm is None:
+        heights_cm = np.concatenate(
+            (
+                [rng.uniform(0.5, 5)],
+                rng.uniform(np.arange(5, 30, 5), np.arange(10, 35, 5)),
+            )
+        )
+        rng.shuffle(heights_cm)
+    if not len(heights_cm) or not all(
+        np.isfinite(h) and 0 < h < 30 for h in heights_cm
+    ):
+        raise ValueError(
+            "Each physical bar height must be strictly between 0 and 30 cm"
+        )
+    x = float(rng.uniform(1.6, 2.25))
+    boxes = []
+    for i, h in enumerate(heights_cm):
+        width = float(rng.uniform(0.055, 0.11))
+        boxes.append(Box(f"bar_{i + 1:02}", x, x + width, 0.0, float(h) / 100))
+        x += width + rng.uniform(1.45, 2.10)
+    return Course("bars", 0.0, tuple(boxes), 3.8 + (boxes[-1].end + 0.8) / 0.45, 0.5)
+
+
 def make_course(kind, seed):
+    if kind == "bars":
+        return make_bars(seed)
     if kind not in KINDS:
         raise ValueError(f"Unsupported course {kind!r}. Available courses: {KINDS}")
     rng = np.random.default_rng(seed)

@@ -52,7 +52,7 @@ class VisibilityRollout(Rollout):
 def measure(policy, kind, seed):
     course = replace(make_course(kind, seed), speed=0.5)
     controller = VisibilityRollout(course, "learned", policy)
-    out, _ = run(course, "learned", policy, controller=controller)
+    out, _ = run(course, "learned", policy, controller=controller, height_margin=0.0)
     return dict(
         course=kind,
         seed=seed,

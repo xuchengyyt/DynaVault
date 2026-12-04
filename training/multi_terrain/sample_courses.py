@@ -22,6 +22,7 @@ def sample(job):
         collect=True,
         noise=0.035 if split == "train" else 0.0,
         seed=seed,
+        height_margin=0.,
     )
     np.savez_compressed(path, **data, metrics=json.dumps(metrics))
     return (path.name, len(data["a"]), metrics["success"])

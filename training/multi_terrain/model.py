@@ -45,6 +45,15 @@ def load_policy(path):
         raise ValueError("Invalid expert ordering")
     model = MultiPolicy()
     model.load_state_dict(saved["policy"])
+    if "bar_children" in saved:
+        from bar_experts import BarPolicy
+
+        states = saved["bar_children"]
+        if len(states) not in (1, 3):
+            raise ValueError("Expected a pooled control or three step-over specialists")
+        model = BarPolicy(model, len(states))
+        for module, state in zip(model.children04, states):
+            module.load_state_dict(state)
     return model.eval()
 
 
