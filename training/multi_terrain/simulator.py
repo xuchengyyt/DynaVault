@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "training/official_supermimic"))
 from observations import Recorder, sim
 from stair_rollout import Sensors, amp_windows
 from courses import make_course, SKILLS
+from hurdle_height import DepthHeightMargin, FootClearance
 
 V1 = ROOT / "training/official_supermimic/results/hiking_actor.onnx"
 
@@ -85,6 +86,14 @@ class Rollout:
             str(V1), walk.options, providers=["CPUExecutionProvider"]
         )
         self.obs_ids = {m.geom(b.name).id: b for b in self.course.boxes}
+        self.hurdle = next(
+            (gid for gid, box in self.obs_ids.items() if box.name == "hurdle"), None
+        )
+        self.foot_clearance = (
+            FootClearance(m, self.obs_ids[self.hurdle])
+            if self.hurdle is not None
+            else None
+        )
         self.head = m.geom("head_collision").id
         self.feet = [m.site(side + "_foot").id for side in ("left", "right")]
         self.offset = np.zeros(29, np.float32)
@@ -157,6 +166,8 @@ class Rollout:
             s.acc = (d.qvel[s.qv] - self.last_vel[s.qv]) * s.sign / m.opt.timestep
             self.last_vel = d.qvel.copy()
             s.contact_step(d)
+        if self.foot_clearance is not None:
+            self.foot_clearance.update(d)
         for contact in d.contact:
             if contact.efc_address < 0:
                 continue
@@ -166,6 +177,8 @@ class Rollout:
             ):
                 if a in self.obs_ids and m.geom_bodyid[b] != 0:
                     self.contacts[self.obs_ids[a].name] += 1
+                    if a == self.hurdle:
+                        self.foot_clearance.contact(m, d, b, contact)
                     self.contact_bodies[m.body(m.geom_bodyid[b]).name] += 1
         for b in self.course.boxes:
             if b.bottom:
@@ -211,12 +224,14 @@ def run(
     video=False,
     output=None,
     controller=None,
+    height_margin=0.0,
 ):
     runner = (
         controller
         if controller is not None
         else Rollout(course, mode, network, noise, seed, collect)
     )
+    inflation = DepthHeightMargin(height_margin) if height_margin else None
     with TemporaryDirectory() as tmp:
         dest = Path(output or tmp)
         with redirect_stdout(io.StringIO()):
@@ -233,6 +248,7 @@ def run(
                 ),
                 obstacles=course.boxes,
                 controller=runner,
+                depth_transform=inflation,
             )
         out = json.loads((dest / "metrics.json").read_text())
     success = (
@@ -257,6 +273,12 @@ def run(
         ),
         geometry=[vars(b) for b in course.boxes],
     )
+    if runner.foot_clearance is not None:
+        out["hurdle_foot_clearance"] = runner.foot_clearance.report()
+    if inflation is not None:
+        out["visual_height_margin_m"] = height_margin
+        out["inflated_depth_frames"] = inflation.observed_frames
+        out["max_changed_depth_pixels"] = inflation.max_changed_pixels
     if output:
         (Path(output) / "metrics.json").write_text(json.dumps(out, indent=2) + "\n")
     return out, runner.arrays() if collect else None
@@ -274,11 +296,20 @@ if __name__ == "__main__":
         choices=["baseline", "teacher", "learned", "oracle"],
         default="learned",
     )
+    p.add_argument(
+        "--hurdle-height-margin",
+        type=float,
+        default=0.0,
+        metavar="METERS",
+        help="Add a visual height margin to observed low obstacles (0 to 0.25 m)",
+    )
     p.add_argument("--checkpoint", type=Path, default=HERE / "results/policy.pt")
     p.add_argument("--output", type=Path)
     p.add_argument("--live", action="store_true")
     p.add_argument("--video", action="store_true")
     a = p.parse_args()
+    if not 0 <= a.hurdle_height_margin <= 0.25:
+        p.error("--hurdle-height-margin must be in [0,0.25] m")
     net = None
     if a.mode in ("learned", "oracle"):
         import torch
@@ -293,5 +324,13 @@ if __name__ == "__main__":
         if not 0 < a.speed <= 1:
             p.error("--speed must be in (0,1] m/s")
         course = replace(course, speed=a.speed)
-    out, _ = run(course, a.mode, net, live=a.live, video=a.video, output=a.output)
+    out, _ = run(
+        course,
+        a.mode,
+        net,
+        live=a.live,
+        video=a.video,
+        output=a.output,
+        height_margin=a.hurdle_height_margin,
+    )
     print(json.dumps(out, indent=2))

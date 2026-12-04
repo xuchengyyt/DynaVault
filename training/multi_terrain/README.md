@@ -69,3 +69,19 @@ out="$mt/runs/reproduction"
 在种子 439 的短杆回放中，几何标签在距杆 0.49 m 处触发。用完全相同的机器人姿态重算深度，仅屏蔽横杆的相机射线，原始完整画面在距杆 0.23 m 处才首次出现大于 2 mm 的像素差异。矮栏在距机器人 2.01 m 时已经可见，当次碰撞来自右踝所属刚体。可运行 `training/multi_terrain/visibility.py` 复测。[各布局的可见距离与接触部位](results/visibility.json)
 
 同一短杆布局分别使用相机与地形标签选择专家。录像左上角显示当前专家，右上角显示 Hiking 的策略深度输入。[视觉门控，触杆](results/duck439-learned/terrain.mp4) · [指定专家，通过](results/duck439-oracle/terrain.mp4)
+
+### 矮栏的视觉高度裕量
+
+同一组权重可以直接比较原始深度和高度膨胀。从仓库根目录运行：
+
+```bash
+.venv/bin/python training/multi_terrain/simulator.py --course step --seed 439 --speed 0.5 --hurdle-height-margin 0.10 --live
+```
+
+参数单位为米，默认 0，可选至 0.25。处理器用相机标定和重力方向把原始深度还原为三维点，估计地面，提取有远侧地面可见的低矮凸起，将这些观测点向上延伸，再按最近深度投影回图像。处理位于图像裁剪和历史堆叠之前，动作策略和视觉门控都能收到变化。实时窗口上图显示原始深度，下图显示策略输入。实体高度、摩擦、速度指令和策略权重在配对试验中相同。
+
+在 6 个开发布局比较 0、3、6、10、15 cm，随后用 5 个已有布局和 12 个新布局对照 0 与选中的正裕量。通过要求保持直行、双脚过栏且全身零碰栏。日志记录双脚各自的峰值、栏中心截面最小净空、首次接触处的高度和竖直速度；峰值取脚部碰撞胶囊中心平均位置距栏中心 23 cm 以内的足底最低点。负竖直速度表示该接触点正向下运动。
+
+种子 439 的实体矮栏高 6.61 cm。相机门控下，视觉增加 10 cm 时，右脚足底峰值为 15.70 cm。达到峰值时脚部中心还在栏前约 18.7 cm，约 0.22 秒后右脚下降并触及栏的上沿。[回放录像](results/step439-height10/terrain.mp4) · [单次接触记录](results/step439-height10/metrics.json) · [配对试验结果](results/hurdle_height.json)
+
+复跑整组对照可执行 `.venv/bin/python training/multi_terrain/benchmark_hurdle_height.py /tmp/dynavault-hurdle-height.json`。

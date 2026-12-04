@@ -217,7 +217,8 @@ def scene(rise, course="up", obstacles=()):
 class DepthCamera:
     """Pinhole rays in the torso-mounted camera's +X forward, +Y left, +Z up frame."""
 
-    def __init__(self, cfg, obs_cfg):
+    def __init__(self, cfg, obs_cfg, depth_transform=None):
+        self.depth_transform = depth_transform
         pattern = cfg["pattern_cfg"]
         self.h, self.w = int(pattern["height"]), int(pattern["width"])
         f = float(pattern["focal_length"])
@@ -271,6 +272,9 @@ class DepthCamera:
         full_depth = np.where(
             self.dist < 0, self.max_depth, self.dist / self.norm
         ).reshape(self.h, self.w)
+        self.raw_depth = full_depth
+        if self.depth_transform is not None:
+            full_depth = self.depth_transform(full_depth, rot[2], self)
         a, b, c, e = self.crop
         depth = full_depth[a : self.h - b, c : self.w - e]
         depth = (
@@ -408,10 +412,10 @@ def live_window(model, sensor, controller=None):
         yield draw
 
 
-def run(args, *, obstacles=(), controller=None):
+def run(args, *, obstacles=(), controller=None, depth_transform=None):
     stand = Policy("stand_onboard")
     walk = Policy("parkour_onboard_preview_stair")
-    sensor = DepthCamera(walk.camera_cfg, walk.obs["depth_image"])
+    sensor = DepthCamera(walk.camera_cfg, walk.obs["depth_image"], depth_transform)
     course = getattr(args, "course", "up")
     blocks = stair_blocks(course)
     m = scene(args.rise, course, obstacles) if obstacles else scene(args.rise, course)
@@ -587,7 +591,9 @@ def run(args, *, obstacles=(), controller=None):
                 draw.text((593, 5), "Depth input", fill="white")
                 writer.send(im.tobytes())
             if viewer:
-                if not viewer(d, cam, full_depth, policy_frames[-1], active is stand):
+                if not viewer(
+                    d, cam, sensor.raw_depth, policy_frames[-1], active is stand
+                ):
                     break
                 time.sleep(max(0, DT - (time.monotonic() - start)))
             if fall:
