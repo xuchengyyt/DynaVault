@@ -1,0 +1,63 @@
+{
+  "seeds": [
+    331,
+    677
+  ],
+  "candidates": {
+    "round-01.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 2,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 0.35454498112580324,
+      "mean_route_accuracy": 0.8697603236681225
+    },
+    "round-02.pt": {
+      "trials": 18,
+      "passes": 4,
+      "falls": 2,
+      "trials_with_obstacle_contact": 14,
+      "max_lateral_m": 0.33964956757710507,
+      "mean_route_accuracy": 0.8747130184980361
+    },
+    "round-03.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 4,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 0.7211622193361337,
+      "mean_route_accuracy": 0.8512900019642017
+    },
+    "round-04.pt": {
+      "trials": 18,
+      "passes": 4,
+      "falls": 2,
+      "trials_with_obstacle_contact": 14,
+      "max_lateral_m": 0.5921132520661048,
+      "mean_route_accuracy": 0.8679752944867478
+    },
+    "round-05.pt": {
+      "trials": 18,
+      "passes": 4,
+      "falls": 3,
+      "trials_with_obstacle_contact": 14,
+      "max_lateral_m": 0.38357635821319563,
+      "mean_route_accuracy": 0.872415436133188
+    },
+    "round-06.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 4,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 0.5879775162831492,
+      "mean_route_accuracy": 0.8196376686976978
+    }
+  },
+  "winner": "round-01.pt",
+  "criterion": [
+    "most passes",
+    "fewest falls",
+    "fewest runs with obstacle contact",
+    "smallest maximum lateral deviation"
+  ]
+}

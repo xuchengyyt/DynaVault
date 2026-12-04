@@ -1,0 +1,71 @@
+# DynaVault 多地形 MoE · 第一阶段
+
+同一个前进速度指令下，视觉门控每 0.1 秒选一个专家。每个专家在冻结的 Hiking/SuperMimic v1 策略上输出 29 维关节动作修正，以 50 Hz 控制 G1，MuJoCo 用 500 Hz 解算接触。门控读取 Hiking 的深度嵌入、同一相机完整视野池化后的 6×8 深度和重力方向。回放保留 v1 基于仿真位姿的中线航向反馈。地形标签只供训练、统计和指定专家的对照使用。
+
+| 专家编号 | 动作 | 本轮状态 |
+|---|---|---|
+| 01 / 02 / 03 | 平地行走、上楼、下楼 | 启用 |
+| 04 | 抬脚跨矮栏 | 启用 |
+| 05 / 06 | 侧身跨越、手撑翻越 | 尚待建立接触任务 |
+| 07 / 08 | 短杆下屈膝、低顶下持续蹲行 | 启用 |
+| 09 / 10 / 11 / 12 | 手撑侧钻、手脚爬、手膝爬、匍匐 | 尚待建立接触任务 |
+| 13–16 | 预留 | 屏蔽 |
+
+### 本机看效果
+
+从仓库根目录运行。多地形回放使用仓库的训练环境，其中含 PyTorch，安装方式见根目录 README 的「复跑训练」。
+
+```bash
+.venv/bin/python training/multi_terrain/simulator.py --course duck --speed 0.5 --seed 7229 --live
+```
+
+课程可选 `flat`、`stairs`、`step`、`duck`、`crouch`、`step-duck`、`duck-step`、`step-crouch`、`crouch-step`。默认 `--mode learned` 用相机选专家。加 `--mode oracle` 用已知障碍位置指定专家，加 `--mode baseline` 用 v1。去掉 `--live` 可无窗口回放，加 `--video --output replays/terrain` 可保存视频及逐条轨迹的指标。默认前进速度和地形均由种子设定，传 `--speed 0.5` 可复现基准速度。
+
+### 如何训练
+
+1. 从 MuJoCo 采样 45 个训练布局，并另留 9 个验证布局。用于初始化的采样控制器在 v1 的关节目标上加入姿态修正。门控由场景几何自动标注监督，专家先拟合采样控制器的修正。
+2. 运行随仓库固定版本的 SuperMimic `SuperMimicRunner`、`WorldModelLearner` 和 `ActorCriticPolicyLearner`。在真实仿真转移上训练广义坐标动力学。每轮再采一条在线轨迹，更新动力学，在模型内滚动 24 步，沿可微回报更新所选专家。训练时可读取地面和头顶净空，两类几何分别编码。推理只用策略、相机和本体观测。
+3. 行走、上下楼沿用 v1 的全身 AMP 和 Hiking 的 26 项任务奖励。跨栏和钻行增加按技能选用的腿部 AMP，钻行另有头部与顶板间隙惩罚。PHP 的两条镜像跨栏片段各有 129 帧，MoRE 的蹲行片段有 85 帧，统一为 50 Hz。新增风格判别器只采用可核对对应关系的 12 个腿部关节和连续 10 帧。两个钻行专家共享同一条低姿态示范。
+4. 在开发集比较每轮权重，固定动作专家，再采 45 个新闭环布局，按原几何标签、提前 0.2 / 0.4 / 0.6 秒三组目标重训视觉门控。按开发集实际通过率选择，最后换全新的评测种子。所有障碍在一次仿真中静止。
+
+本机已配好腿部参考。新环境可从以下原始发布文件重建。转换脚本校验两个文件的 SHA-256，并按原始片段边界重采样。
+
+```bash
+cd training/multi_terrain
+mkdir -p runs/phase1
+curl -fL https://github.com/amazon-far/php_parkour/releases/download/motion-matching-assets-v1/php-motion-matching-database-v1.tar.gz -o runs/phase1/php.tar.gz
+curl -fL https://raw.githubusercontent.com/TeleHuman/MoRE/fcfe4f700acd2893fecb15a4cd63fb3e5b75c589/resources/g1_amp_data/lafan_squat_50FPS/squat_35_3770-3820_arm_down_50FPS.npy -o runs/phase1/squat.npy
+../../.venv/bin/python references.py runs/phase1/php.tar.gz runs/phase1/squat.npy data/leg_clips.npz
+```
+
+以下命令在仓库根目录运行，重训练结果写入独立目录。
+
+```bash
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+mt=training/multi_terrain
+samples="$mt/runs/phase1/samples"
+out="$mt/runs/reproduction"
+.venv/bin/python "$mt/sample_courses.py" "$samples" --workers 6
+.venv/bin/python "$mt/warmstart.py" "$samples" "$out"
+.venv/bin/python "$mt/train_world.py" "$samples" "$out" --rounds 6
+.venv/bin/python "$mt/benchmark.py" --results "$out"
+.venv/bin/python "$mt/refine_gate.py" "$samples" "$mt/runs/reproduction-router" "$out"
+.venv/bin/python "$mt/benchmark.py" --results "$out" --evaluate-only --fresh
+```
+
+### 验收标准与数据
+
+每项测试固定前进速度 0.5 m/s。跨栏和钻行要求双脚过障、沿中线前进、全程横移小于 0.30 m、没有跌倒，且机器人身体与矮栏或顶板零接触。楼梯要求双脚下楼落地。失败和成功都计入分母。日志中的接触数累计物理子步上的接触点，单次持续触碰可以贡献多个计数。短杆、长顶的净高在 1.15–1.22 m，矮栏高 4.5–8.5 cm。立姿任务使用 v1 的跌倒终止条件，手撑和爬行动作需要单独定义允许接触部位及姿态。
+
+- [世界模型训练指标](results/world_training.json)与[首轮检查点选择](results/selection.json)
+- [初次独立评测](results/initial_evaluation.json)、[门控补训选择](results/router_selection.json)和[最终逐次评测](results/evaluation.json)
+- [PHP 作者发布的动作库](https://github.com/amazon-far/php_parkour/releases/tag/motion-matching-assets-v1)和[关节转换对应的源代码版本](https://github.com/amazon-far/php_parkour/tree/c7c9ce3fc75a8754a7e403c58de3b6933254d01b)
+- [MoRE 提供的 G1 低姿态示范](https://github.com/TeleHuman/MoRE/tree/fcfe4f700acd2893fecb15a4cd63fb3e5b75c589/resources/g1_amp_data)来自 LAFAN1。原始数据的 Ground 类含爬行和蹲行，可作为后续重映射的来源。原始轨迹及本地转换件按上游条款使用。[LAFAN1 数据与许可](https://github.com/ubisoft/ubisoft-laforge-animation-dataset)
+
+### 首轮结果
+
+两组不同的盲测各包含 9 门课程、每门 5 个布局。视觉门控在两组均通过 10/45，全部来自平地和上下楼。闭环补训后的四个门控都在 18 个开发布局上通过 5 个；按跌倒次数等次要指标选择，保留了第 1 轮专家和原门控。最终盲测中，直接按真实地形指定同一组专家通过 18/45，具体为平地 5/5、上下楼 5/5、短杆 4/5、长顶 3/5、先长顶后矮栏 1/5。单独跨矮栏为 0/5。
+
+在种子 439 的短杆回放中，几何标签在距杆 0.49 m 处触发。用完全相同的机器人姿态重算深度，仅屏蔽横杆的相机射线，原始完整画面在距杆 0.23 m 处才首次出现大于 2 mm 的像素差异。矮栏在距机器人 2.01 m 时已经可见，当次碰撞来自右踝所属刚体。可运行 `training/multi_terrain/visibility.py` 复测。[各布局的可见距离与接触部位](results/visibility.json)
+
+同一短杆布局分别使用相机与地形标签选择专家。录像左上角显示当前专家，右上角显示 Hiking 的策略深度输入。[视觉门控，触杆](results/duck439-learned/terrain.mp4) · [指定专家，通过](results/duck439-oracle/terrain.mp4)

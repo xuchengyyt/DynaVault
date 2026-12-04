@@ -1,0 +1,509 @@
+[
+  {
+    "course": "duck",
+    "seed": 439,
+    "first": {
+      "target": {
+        "t_s": 3.719999999999812,
+        "distance_m": 0.486218370855938,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 4.119999999999768,
+        "distance_m": 0.22748465770342596,
+        "pixels_changed": 58,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 4.1999999999997595,
+        "distance_m": 0.18048723620048457,
+        "pixels_changed": 373,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 6
+    }
+  },
+  {
+    "course": "crouch",
+    "seed": 439,
+    "first": {
+      "target": {
+        "t_s": 3.719999999999812,
+        "distance_m": 0.486218370855938,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 4.119999999999768,
+        "distance_m": 0.22748465770342596,
+        "pixels_changed": 58,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 4.1999999999997595,
+        "distance_m": 0.18048723620048457,
+        "pixels_changed": 373,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 59
+    }
+  },
+  {
+    "course": "step",
+    "seed": 439,
+    "first": {
+      "visible": {
+        "t_s": 1.0000000000000007,
+        "distance_m": 2.0092557407454876,
+        "pixels_changed": 36,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.699999999999814,
+        "distance_m": 0.4990593240823078,
+        "pixels_changed": 174,
+        "expert_id": 4
+      },
+      "target": {
+        "t_s": 3.719999999999812,
+        "distance_m": 0.488452522646011,
+        "pixels_changed": 177,
+        "expert_id": 4
+      }
+    },
+    "max_pixels_before_target": 184,
+    "contact_bodies": {
+      "right_ankle_roll_link": 2208
+    }
+  },
+  {
+    "course": "duck",
+    "seed": 7229,
+    "first": {
+      "target": {
+        "t_s": 3.3399999999998538,
+        "distance_m": 0.48828883381796273,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 3.7599999999998075,
+        "distance_m": 0.23378847811981407,
+        "pixels_changed": 64,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.899999999999792,
+        "distance_m": 0.14656307272740832,
+        "pixels_changed": 608,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 10
+    }
+  },
+  {
+    "course": "crouch",
+    "seed": 7229,
+    "first": {
+      "target": {
+        "t_s": 3.3399999999998538,
+        "distance_m": 0.48828883381796273,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 3.7599999999998075,
+        "distance_m": 0.23378847811981407,
+        "pixels_changed": 64,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.899999999999792,
+        "distance_m": 0.14656307272740832,
+        "pixels_changed": 608,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 10
+    }
+  },
+  {
+    "course": "step",
+    "seed": 7229,
+    "first": {
+      "visible": {
+        "t_s": 1.0000000000000007,
+        "distance_m": 1.7787497038002122,
+        "pixels_changed": 74,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.299999999999858,
+        "distance_m": 0.5135946818018324,
+        "pixels_changed": 189,
+        "expert_id": 4
+      },
+      "target": {
+        "t_s": 3.3399999999998538,
+        "distance_m": 0.48994781434837176,
+        "pixels_changed": 205,
+        "expert_id": 4
+      }
+    },
+    "max_pixels_before_target": 209,
+    "contact_bodies": {
+      "left_ankle_roll_link": 87
+    }
+  },
+  {
+    "course": "duck",
+    "seed": 7589,
+    "first": {
+      "target": {
+        "t_s": 3.119999999999878,
+        "distance_m": 0.4754711092369963,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 3.619999999999823,
+        "distance_m": 0.16125793059515092,
+        "pixels_changed": 64,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.699999999999814,
+        "distance_m": 0.11970844432877747,
+        "pixels_changed": 645,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 43
+    }
+  },
+  {
+    "course": "crouch",
+    "seed": 7589,
+    "first": {
+      "target": {
+        "t_s": 3.119999999999878,
+        "distance_m": 0.4754711092369963,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 3.619999999999823,
+        "distance_m": 0.16125793059515092,
+        "pixels_changed": 64,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.699999999999814,
+        "distance_m": 0.11970844432877747,
+        "pixels_changed": 645,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 43
+    }
+  },
+  {
+    "course": "step",
+    "seed": 7589,
+    "first": {
+      "visible": {
+        "t_s": 1.0000000000000007,
+        "distance_m": 1.632247030532672,
+        "pixels_changed": 57,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.09999999999988,
+        "distance_m": 0.4932424007067526,
+        "pixels_changed": 194,
+        "expert_id": 4
+      },
+      "target": {
+        "t_s": 3.119999999999878,
+        "distance_m": 0.4780016483825671,
+        "pixels_changed": 178,
+        "expert_id": 4
+      }
+    },
+    "max_pixels_before_target": 194,
+    "contact_bodies": {
+      "left_ankle_roll_link": 1083
+    }
+  },
+  {
+    "course": "duck",
+    "seed": 7933,
+    "first": {
+      "target": {
+        "t_s": 3.5799999999998273,
+        "distance_m": 0.487849122231637,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 4.119999999999768,
+        "distance_m": 0.15461462329613052,
+        "pixels_changed": 53,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 4.1999999999997595,
+        "distance_m": 0.10761720179318912,
+        "pixels_changed": 631,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 15
+    }
+  },
+  {
+    "course": "crouch",
+    "seed": 7933,
+    "first": {
+      "target": {
+        "t_s": 3.5799999999998273,
+        "distance_m": 0.487849122231637,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 4.119999999999768,
+        "distance_m": 0.15461462329613052,
+        "pixels_changed": 53,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 4.1999999999997595,
+        "distance_m": 0.10761720179318912,
+        "pixels_changed": 631,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 339
+    }
+  },
+  {
+    "course": "step",
+    "seed": 7933,
+    "first": {
+      "visible": {
+        "t_s": 1.0000000000000007,
+        "distance_m": 1.936385706338192,
+        "pixels_changed": 71,
+        "expert_id": 1
+      },
+      "target": {
+        "t_s": 3.599999999999825,
+        "distance_m": 0.4797946629910683,
+        "pixels_changed": 186,
+        "expert_id": 4
+      },
+      "routed": {
+        "t_s": 3.599999999999825,
+        "distance_m": 0.4797946629910683,
+        "pixels_changed": 186,
+        "expert_id": 4
+      }
+    },
+    "max_pixels_before_target": 183,
+    "contact_bodies": {
+      "right_ankle_roll_link": 1154,
+      "left_ankle_roll_link": 55
+    }
+  },
+  {
+    "course": "duck",
+    "seed": 8467,
+    "first": {
+      "target": {
+        "t_s": 3.5599999999998295,
+        "distance_m": 0.48600667172473755,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 3.8799999999997943,
+        "distance_m": 0.3043635395249382,
+        "pixels_changed": 50,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.999999999999781,
+        "distance_m": 0.21545587201843852,
+        "pixels_changed": 192,
+        "expert_id": 7
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 20
+    }
+  },
+  {
+    "course": "crouch",
+    "seed": 8467,
+    "first": {
+      "target": {
+        "t_s": 3.5599999999998295,
+        "distance_m": 0.48600667172473755,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 3.8799999999997943,
+        "distance_m": 0.3043635395249382,
+        "pixels_changed": 50,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.999999999999781,
+        "distance_m": 0.21545587201843852,
+        "pixels_changed": 192,
+        "expert_id": 7
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 328
+    }
+  },
+  {
+    "course": "step",
+    "seed": 8467,
+    "first": {
+      "visible": {
+        "t_s": 1.0000000000000007,
+        "distance_m": 1.9227183422330205,
+        "pixels_changed": 70,
+        "expert_id": 1
+      },
+      "target": {
+        "t_s": 3.5599999999998295,
+        "distance_m": 0.48793758578830637,
+        "pixels_changed": 189,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.599999999999825,
+        "distance_m": 0.4645831461649954,
+        "pixels_changed": 201,
+        "expert_id": 4
+      }
+    },
+    "max_pixels_before_target": 186,
+    "contact_bodies": {
+      "right_ankle_roll_link": 1012,
+      "left_ankle_roll_link": 27
+    }
+  },
+  {
+    "course": "duck",
+    "seed": 8867,
+    "first": {
+      "target": {
+        "t_s": 3.799999999999803,
+        "distance_m": 0.48057191193555293,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 4.279999999999751,
+        "distance_m": 0.17093071497215662,
+        "pixels_changed": 20,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 4.3999999999997375,
+        "distance_m": 0.08720212480703782,
+        "pixels_changed": 436,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 29
+    }
+  },
+  {
+    "course": "crouch",
+    "seed": 8867,
+    "first": {
+      "target": {
+        "t_s": 3.799999999999803,
+        "distance_m": 0.48057191193555293,
+        "pixels_changed": 0,
+        "expert_id": 1
+      },
+      "visible": {
+        "t_s": 4.279999999999751,
+        "distance_m": 0.17093071497215662,
+        "pixels_changed": 20,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 4.3999999999997375,
+        "distance_m": 0.08720212480703782,
+        "pixels_changed": 436,
+        "expert_id": 8
+      }
+    },
+    "max_pixels_before_target": 0,
+    "contact_bodies": {
+      "torso_link": 108
+    }
+  },
+  {
+    "course": "step",
+    "seed": 8867,
+    "first": {
+      "visible": {
+        "t_s": 1.0000000000000007,
+        "distance_m": 2.0486302665862217,
+        "pixels_changed": 70,
+        "expert_id": 1
+      },
+      "routed": {
+        "t_s": 3.699999999999814,
+        "distance_m": 0.540057535033607,
+        "pixels_changed": 190,
+        "expert_id": 4
+      },
+      "target": {
+        "t_s": 3.799999999999803,
+        "distance_m": 0.48432292080750683,
+        "pixels_changed": 185,
+        "expert_id": 4
+      }
+    },
+    "max_pixels_before_target": 198,
+    "contact_bodies": {
+      "right_ankle_roll_link": 141,
+      "left_ankle_roll_link": 13
+    }
+  }
+]

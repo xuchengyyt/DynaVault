@@ -11,3 +11,9 @@ training/**/my_run/
 training/**/my_samples/
 core
 core.*
+
+training/multi_terrain/runs/
+training/multi_terrain/data/leg_clips.npz
+training/multi_terrain/results/actor.pt
+training/multi_terrain/results/critic.pt
+training/multi_terrain/results/world_model.pt

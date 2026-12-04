@@ -1,0 +1,22 @@
+{
+  "epoch": 70,
+  "valid_recall": {
+    "walk": 0.9866666793823242,
+    "ascend": 1.0,
+    "descend": 1.0,
+    "step_over": 0.9591836929321289,
+    "duck": 0.7714285850524902,
+    "crouch_walk": 0.8478260636329651
+  },
+  "train_frames": {
+    "walk": 17776,
+    "ascend": 894,
+    "descend": 856,
+    "step_over": 1187,
+    "duck": 1479,
+    "crouch_walk": 2408
+  },
+  "train_episodes": 45,
+  "valid_episodes": 9,
+  "valid_balanced_accuracy": 0.9275175034999847
+}

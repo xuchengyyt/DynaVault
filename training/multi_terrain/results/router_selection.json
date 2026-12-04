@@ -1,0 +1,48 @@
+{
+  "expert_source": "round-01.pt",
+  "new_episodes": 45,
+  "new_frames": 24593,
+  "scores": {
+    "round-01.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 2,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 0.35454498112580324,
+      "mean_route_accuracy": 0.8697603236681225
+    },
+    "gate-lead-00.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 4,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 1.4207795183514655,
+      "mean_route_accuracy": 0.8690591807536369
+    },
+    "gate-lead-10.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 3,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 1.4207795183514655,
+      "mean_route_accuracy": 0.8460839876184753
+    },
+    "gate-lead-20.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 5,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 1.1019912203456803,
+      "mean_route_accuracy": 0.8062056305848612
+    },
+    "gate-lead-30.pt": {
+      "trials": 18,
+      "passes": 5,
+      "falls": 3,
+      "trials_with_obstacle_contact": 13,
+      "max_lateral_m": 0.6893000117137014,
+      "mean_route_accuracy": 0.7944069448107143
+    }
+  },
+  "winner": "round-01.pt"
+}

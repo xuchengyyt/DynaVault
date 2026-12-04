@@ -1,0 +1,69 @@
+{
+  "straight_feedback": true,
+  "course": "up-down",
+  "max_abs_y_m": 0.07092510409993455,
+  "rms_y_m": 0.033462408701617256,
+  "final_yaw_deg": 1.8628838265277254,
+  "max_abs_yaw_deg": 11.16994371919489,
+  "descending_treads_contacted": [],
+  "both_feet_landed_s": null,
+  "simulated_seconds": 8.92,
+  "control_steps": 446,
+  "forward_m": 5.022,
+  "lateral_m": -0.071,
+  "pelvis_rise_m": 0.01,
+  "max_torso_tilt_deg": 6.76,
+  "fallen": false,
+  "both_feet_contacted_top_together": false,
+  "first_two_foot_top_contact_s": null,
+  "steps_contacted": {
+    "left": [],
+    "right": []
+  },
+  "riser_m": 0.0,
+  "tread_m": 0.3,
+  "steps": 0,
+  "command_m_s": 0.5,
+  "control_hz": 50,
+  "physics_hz": 500,
+  "terrain": "duck",
+  "mode": "learned",
+  "success": false,
+  "contacts": {
+    "overhead": 6
+  },
+  "contact_bodies": {
+    "torso_link": 6
+  },
+  "completed": [
+    "overhead"
+  ],
+  "head_clearance_m": {
+    "overhead": -0.01031672922129262
+  },
+  "switches": [
+    [
+      4.2,
+      "crouch_walk"
+    ],
+    [
+      4.3,
+      "duck"
+    ],
+    [
+      5.2,
+      "walk"
+    ]
+  ],
+  "route_accuracy": 0.9141414141414141,
+  "geometry": [
+    {
+      "name": "overhead",
+      "start": 1.9888960153322,
+      "end": 2.1626346175228828,
+      "bottom": 1.186876792064825,
+      "top": 1.346876792064825,
+      "half_width": 1.2
+    }
+  ]
+}

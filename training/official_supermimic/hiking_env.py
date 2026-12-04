@@ -246,7 +246,17 @@ class ImaginedRewards:
 
 
 class HikingImagination:
-    def __init__(self, dynamics, representation, sensors, score, amp, encoder):
+    def __init__(
+        self,
+        dynamics,
+        representation,
+        sensors,
+        score,
+        amp,
+        encoder,
+        features=sensor_features,
+    ):
+        self.features = features
         self.dynamics = dynamics
         self.representation = representation
         self.sensors = sensors
@@ -281,7 +291,7 @@ class HikingImagination:
     def step(self, a):
         self.aux, self.rep = self.dynamics(self.rep, a, self.aux, self.ctx)
         r = self.rep
-        y = self.sensors(sensor_features(r, self.aux, self.ctx, a, self.prev))
+        y = self.sensors(self.features(r, self.aux, self.ctx, a, self.prev))
         readings, depth = y[:, :-576], y[:, -576:].reshape(-1, 1, 18, 32).clamp(0, 1)
         cols = self.score.columns(
             r, self.aux, readings, self.ctx, a, self.prev, self.cmd

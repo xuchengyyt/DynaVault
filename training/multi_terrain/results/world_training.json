@@ -1,0 +1,100 @@
+{
+  "episodes": 45,
+  "physical_steps": 24600,
+  "updates": [
+    {
+      "Loss/state": 0.03754608705639839,
+      "Loss/root_pos": 1.5786996300448664e-05,
+      "Loss/root_ori": 1.0750209185061976e-05,
+      "Loss/joint_pos": 0.00045811187010258436,
+      "Loss/joint_vel": 0.19862394034862518,
+      "Policy/reward": 10.258387565612793,
+      "Policy/grad_norm": 7.89243221282959,
+      "Policy/value_function": 4.624845027923584
+    },
+    {
+      "Loss/state": 0.03695066273212433,
+      "Loss/root_pos": 1.3577981007983908e-05,
+      "Loss/root_ori": 1.1897001968463883e-05,
+      "Loss/joint_pos": 0.0004682804283220321,
+      "Loss/joint_vel": 0.18818624317646027,
+      "Policy/reward": 10.8941068649292,
+      "Policy/grad_norm": 7.479626178741455,
+      "Policy/value_function": 4.4641194343566895
+    },
+    {
+      "Loss/state": 0.0407186783850193,
+      "Loss/root_pos": 1.5578194506815635e-05,
+      "Loss/root_ori": 1.229296776728006e-05,
+      "Loss/joint_pos": 0.0005275045405142009,
+      "Loss/joint_vel": 0.1960383504629135,
+      "Policy/reward": 11.53040599822998,
+      "Policy/grad_norm": 8.795313835144043,
+      "Policy/value_function": 4.385824680328369
+    },
+    {
+      "Loss/state": 0.037783779203891754,
+      "Loss/root_pos": 1.3166082680982072e-05,
+      "Loss/root_ori": 1.0197770279773977e-05,
+      "Loss/joint_pos": 0.0005027349689044058,
+      "Loss/joint_vel": 0.19124245643615723,
+      "Policy/reward": 12.250953674316406,
+      "Policy/grad_norm": 26.134449005126953,
+      "Policy/value_function": 4.408985137939453
+    },
+    {
+      "Loss/state": 0.03201419115066528,
+      "Loss/root_pos": 1.1382521734049078e-05,
+      "Loss/root_ori": 9.202031833410729e-06,
+      "Loss/joint_pos": 0.0003954593266826123,
+      "Loss/joint_vel": 0.1855100840330124,
+      "Policy/reward": 13.162342071533203,
+      "Policy/grad_norm": 10.726547241210938,
+      "Policy/value_function": 4.293436527252197
+    },
+    {
+      "Loss/state": 0.03176354244351387,
+      "Loss/root_pos": 1.3929523447586689e-05,
+      "Loss/root_ori": 1.0630647921061609e-05,
+      "Loss/joint_pos": 0.0003818342520389706,
+      "Loss/joint_vel": 0.15607184171676636,
+      "Policy/reward": 13.50986099243164,
+      "Policy/grad_norm": 12.05824089050293,
+      "Policy/value_function": 4.202569484710693
+    }
+  ],
+  "online": [
+    {
+      "course": "step-duck",
+      "steps": 648,
+      "success": false
+    },
+    {
+      "course": "crouch-step",
+      "steps": 233,
+      "success": false
+    },
+    {
+      "course": "stairs",
+      "steps": 768,
+      "success": true
+    },
+    {
+      "course": "duck-step",
+      "steps": 609,
+      "success": false
+    },
+    {
+      "course": "step-crouch",
+      "steps": 711,
+      "success": false
+    },
+    {
+      "course": "step",
+      "steps": 372,
+      "success": false
+    }
+  ],
+  "pretraining_state_loss": 0.049965959042310715,
+  "holdout_24_step_position_mean_m": 0.029000818729400635
+}

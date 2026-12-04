@@ -94,7 +94,7 @@ class Policy:
             param, ["stiffness", "damping", "effort_limit_sim", "armature"]
         )
 
-    def action(self, observation, frames):
+    def actor_input(self, observation, frames):
         terms = []
         for n, h in self.history.items():
             scale = self.obs[n]["scale"]
@@ -109,6 +109,10 @@ class Policy:
             0
         ]
         x = np.concatenate([*terms, embedding[0]])[None].astype(np.float32)
+        return x
+
+    def action(self, observation, frames):
+        x = self.actor_input(observation, frames)
         return self.actor.run(None, {self.actor.get_inputs()[0].name: x})[0][0]
 
 
@@ -144,7 +148,7 @@ def straight_yaw_rate(y, heading):
     return float(np.clip(2.0 * math.atan2(math.sin(error), math.cos(error)), -1.0, 1.0))
 
 
-def scene(rise, course="up"):
+def scene(rise, course="up", obstacles=()):
     tree = ET.parse(ROOT / "g1/g1.xml")
     root = tree.getroot()
     root.find("compiler").set("meshdir", str(ROOT / "g1/assets"))
@@ -196,6 +200,17 @@ def scene(rise, course="up"):
                 rgba=color,
                 friction="1 .005 .0001",
             )
+    for box in obstacles:
+        ET.SubElement(
+            world,
+            "geom",
+            name=box.name,
+            type="box",
+            pos=f"{(box.start + box.end) / 2} 0 {(box.top + box.bottom) / 2}",
+            size=f"{(box.end - box.start) / 2} {box.half_width} {(box.top - box.bottom) / 2}",
+            rgba=".7 .38 .20 1",
+            friction="1 .005 .0001",
+        )
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
@@ -274,7 +289,7 @@ class DepthCamera:
 
 
 @contextmanager
-def live_window(model, sensor):
+def live_window(model, sensor, controller=None):
     import glfw
     from PIL import Image, ImageDraw, ImageFont
 
@@ -353,9 +368,14 @@ def live_window(model, sensor):
             if data.time - last_title_update >= 0.2:
                 rotation = data.xmat[torso_id].reshape(3, 3)
                 yaw = math.degrees(math.atan2(rotation[1, 0], rotation[0, 0]))
+                name = (
+                    controller.display_name
+                    if controller and not standing
+                    else "Hiking G1"
+                )
                 glfw.set_window_title(
                     window,
-                    f"Hiking G1 | depth camera | y {data.qpos[1]:+.3f} m | yaw {yaw:+.1f} deg",
+                    f"{name} | depth camera | y {data.qpos[1]:+.3f} m | yaw {yaw:+.1f} deg",
                 )
                 last_title_update = data.time
             glfw.poll_events()
@@ -388,13 +408,13 @@ def live_window(model, sensor):
         yield draw
 
 
-def run(args):
+def run(args, *, obstacles=(), controller=None):
     stand = Policy("stand_onboard")
     walk = Policy("parkour_onboard_preview_stair")
     sensor = DepthCamera(walk.camera_cfg, walk.obs["depth_image"])
     course = getattr(args, "course", "up")
     blocks = stair_blocks(course)
-    m = scene(args.rise, course)
+    m = scene(args.rise, course, obstacles) if obstacles else scene(args.rise, course)
     d = mujoco.MjData(m)
     joint = [m.joint(n).id for n in G1.sim_joint_names]
     qp, qv = m.jnt_qposadr[joint], m.jnt_dofadr[joint]
@@ -407,6 +427,8 @@ def run(args):
     d.qpos[2] += 0.001 - min(d.site_xpos[f, 2] for f in feet)
     mujoco.mj_forward(m, d)
     z0 = d.qpos[2]
+    if controller is not None:
+        controller.start(m, d, walk)
     previous = np.zeros(len(joint))
     descent = {}
     down_contacts = set()
@@ -434,14 +456,14 @@ def run(args):
     viewer = renderer = writer = None
     with ExitStack() as stack:
         if args.live:
-            viewer = stack.enter_context(live_window(m, sensor))
+            viewer = stack.enter_context(live_window(m, sensor, controller))
         if args.video:
             import imageio_ffmpeg
             from PIL import Image, ImageDraw
 
             renderer = stack.enter_context(mujoco.Renderer(m, height=448, width=736))
             writer = imageio_ffmpeg.write_frames(
-                str(args.output / "stairs.mp4"),
+                str(args.output / ("terrain.mp4" if controller else "stairs.mp4")),
                 (736, 448),
                 fps=25,
                 codec="libx264",
@@ -477,14 +499,21 @@ def run(args):
             )
             full_depth, frames = sensor.read(m, d, torso)
             policy_frames = np.zeros_like(frames) if active is stand else frames
-            action = active.action(obs, policy_frames)
+            if controller is not None and active is walk:
+                action = controller.action(m, d, walk, obs, frames, full_depth)
+            else:
+                action = active.action(obs, policy_frames)
             goal = (active.default + active.scale * action) * signs
             previous = action
             for _ in range(round(DT / m.opt.timestep)):
                 tau = active.kp * (goal - d.qpos[qp]) - active.kd * d.qvel[qv]
                 d.qfrc_applied[qv] = np.clip(tau, -active.limit, active.limit)
                 mujoco.mj_step(m, d)
+                if controller is not None and active is walk:
+                    controller.substep(m, d)
             mujoco.mj_forward(m, d)
+            if controller is not None and active is walk:
+                controller.after(m, d)
             current_top = set()
             floor_feet = set()
             for ct in d.contact:
@@ -549,9 +578,10 @@ def run(args):
                 im.paste(panel, (592, 28))
                 draw = ImageDraw.Draw(im)
                 draw.rectangle((0, 0, 735, 24), fill=(28, 36, 44))
+                policy_name = controller.display_name if controller else "STAIR POLICY"
                 draw.text(
                     (10, 5),
-                    f"G1  |  {'STAND' if active is stand else 'STAIR POLICY'}   {d.time:.2f} s    x {x:.2f} m    y {y:+.3f} m    yaw {path_yaw[-1]:+.1f} deg",
+                    f"G1  |  {'STAND' if active is stand else policy_name}   {d.time:.2f} s    x {x:.2f} m    y {y:+.3f} m    yaw {path_yaw[-1]:+.1f} deg",
                     fill="white",
                 )
                 draw.text((593, 5), "Depth input", fill="white")
