@@ -17,7 +17,8 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "training/official_supermimic"))
 from observations import Recorder, sim
 from stair_rollout import Sensors, amp_windows
-from courses import make_course, make_bars, SKILLS
+from courses import make_course, make_bars, make_circuit, SKILLS
+from circuit import CircuitProgress
 from hurdle_height import DepthHeightMargin, FootClearance
 
 V1 = ROOT / "training/official_supermimic/results/hiking_actor.onnx"
@@ -74,6 +75,11 @@ class Rollout:
         self.route_changes = []
         self.clearances = {}
         self.finished = set()
+        self.circuit = (
+            CircuitProgress(course, sim.stair_blocks("up-down"))
+            if course.finish_x is not None
+            else None
+        )
         self.child = None
         self.child_switches = []
         self.bar_votes = defaultdict(Counter)
@@ -306,9 +312,14 @@ class Rollout:
                     if a in self.monitors:
                         self.monitors[a].contact(m, d, b, contact)
                     self.contact_bodies[m.body(m.geom_bodyid[b]).name] += 1
+        feet_xy = d.site_xpos[self.feet, :2] if self.circuit else None
         for b in self.course.boxes:
             if b.bottom:
                 pos = d.geom_xpos[self.head]
+                if self.circuit:
+                    self.circuit.measure_roof(
+                        b, pos, m.geom_size[self.head, 0], feet_xy, d.time
+                    )
                 if b.start - 0.04 <= pos[0] <= b.end + 0.04:
                     gap = float(b.bottom - pos[2] - m.geom_size[self.head, 0])
                     self.clearances[b.name] = min(
@@ -386,6 +397,7 @@ def run(
                     speed=course.speed,
                     seconds=course.seconds,
                     overview=overview,
+                    finish_x=course.finish_x,
                     live=live,
                     video=video,
                     output=dest,
@@ -441,6 +453,35 @@ def run(
             strict_success=strict_success,
             child_switches=runner.child_switches,
         )
+    if runner.circuit:
+        roofs = [
+            dict(
+                name=b.name,
+                passed_at_s=runner.circuit.roof_pass_times.get(b.name),
+                contact_samples=runner.contacts[b.name],
+                clearance_m=b.bottom,
+                length_m=b.end - b.start,
+            )
+            for b in course.boxes
+            if b.bottom
+        ]
+        success = (
+            out["finish_line_s"] is not None
+            and not out["fallen"]
+            and out["both_feet_landed_s"] is not None
+            and all(b["passed"] for b in bars)
+            and all(r["passed_at_s"] is not None for r in roofs)
+        )
+        out.update(
+            roofs=roofs,
+            layout_seed=course.layout_seed,
+            strict_success=bool(success and not runner.contacts),
+        )
+    passed_roofs = (
+        set(runner.circuit.roof_pass_times)
+        if runner.circuit
+        else {b.name for b in course.boxes if b.bottom and b.name in runner.finished}
+    )
     out.update(
         terrain=course.name,
         duck_gait="stable" if runner.duck_config is not None else "legacy",
@@ -451,10 +492,7 @@ def run(
         success=bool(success),
         contacts=dict(runner.contacts),
         contact_bodies=dict(runner.contact_bodies),
-        completed=sorted(
-            {b.name for b in course.boxes if b.bottom and b.name in runner.finished}
-            | {b["name"] for b in bars if b["passed"]}
-        ),
+        completed=sorted(passed_roofs | {b["name"] for b in bars if b["passed"]}),
         head_clearance_m=runner.clearances,
         switches=runner.route_changes,
         route_accuracy=float(
@@ -479,8 +517,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--duck-gait",
         choices=["stable", "legacy"],
-        default="legacy",
-        help="Short-bar gait during learned visual-memory routing",
+        help="Short-bar gait during learned visual-memory routing. Circuit defaults to stable.",
     )
     p.add_argument(
         "--duck-length",
@@ -521,13 +558,17 @@ if __name__ == "__main__":
         "--bar-heights-cm",
         nargs="+",
         type=float,
-        help="Ordered physical heights for the bars course",
+        help="Ordered physical heights for bars or circuit (three on circuit)",
     )
     p.add_argument(
         "--checkpoint", type=Path, default=HERE / "results/footfall/policy.pt"
     )
     p.add_argument("--output", type=Path)
-    p.add_argument("--overview", action="store_true", help="Keep all bars in view")
+    p.add_argument(
+        "--overview",
+        action="store_true",
+        help="Keep the entire obstacle course in view",
+    )
     p.add_argument("--live", action="store_true")
     p.add_argument("--video", action="store_true")
     a = p.parse_args()
@@ -541,7 +582,7 @@ if __name__ == "__main__":
         if a.bar_heights_cm is None:
             a.bar_heights_cm = demo["heights"]
     if a.seed is None:
-        a.seed = 97
+        a.seed = 2 if a.course == "circuit" else 97
     if not 0 <= a.hurdle_height_margin <= 0.25:
         p.error("--hurdle-height-margin must be in [0,0.25] m")
     net = None
@@ -557,24 +598,29 @@ if __name__ == "__main__":
         a.duck_length is not None or a.duck_span is not None
     ) and "duck" not in a.course.split("-"):
         p.error("Short-bar dimensions require a duck obstacle")
-    if a.bar_heights_cm and a.course != "bars":
-        p.error("--bar-heights-cm requires --course bars")
+    if a.bar_heights_cm and a.course not in ("bars", "circuit"):
+        p.error("--bar-heights-cm requires --course bars or circuit")
     try:
-        course = (
-            make_bars(a.seed, a.bar_heights_cm)
-            if a.course == "bars"
-            else make_course(
+        if a.course == "bars":
+            course = make_bars(a.seed, a.bar_heights_cm)
+        elif a.course == "circuit" and a.bar_heights_cm:
+            course = make_circuit(a.seed, a.bar_heights_cm)
+        else:
+            course = make_course(
                 a.course, a.seed, duck_length=a.duck_length, duck_span=a.duck_span
             )
-        )
     except ValueError as exc:
         p.error(str(exc))
     if a.speed is not None:
         if not 0 < a.speed <= 1:
             p.error("--speed must be in (0,1] m/s")
-        course = replace(course, speed=a.speed)
+        seconds = course.seconds
+        if course.finish_x is not None:
+            seconds = max(seconds, 5 + course.finish_x / (0.8 * a.speed))
+        course = replace(course, speed=a.speed, seconds=seconds)
     from duck_gait import DuckGaitConfig
 
+    gait = a.duck_gait or ("stable" if a.course == "circuit" else "legacy")
     out, _ = run(
         course,
         a.mode,
@@ -585,6 +631,6 @@ if __name__ == "__main__":
         height_margin=a.hurdle_height_margin,
         overview=a.overview,
         overhead_memory=a.duck_routing == "memory",
-        duck_gait=DuckGaitConfig() if a.duck_gait == "stable" else None,
+        duck_gait=DuckGaitConfig() if gait == "stable" else None,
     )
     print(json.dumps(out, indent=2))

@@ -148,7 +148,7 @@ def straight_yaw_rate(y, heading):
     return float(np.clip(2.0 * math.atan2(math.sin(error), math.cos(error)), -1.0, 1.0))
 
 
-def scene(rise, course="up", obstacles=()):
+def scene(rise, course="up", obstacles=(), *, finish_x=None):
     tree = ET.parse(ROOT / "g1/g1.xml")
     root = tree.getroot()
     root.find("compiler").set("meshdir", str(ROOT / "g1/assets"))
@@ -186,6 +186,16 @@ def scene(rise, course="up", obstacles=()):
         material="floor_mat",
         friction="1 .005 .0001",
     )
+    if finish_x is not None:
+        ET.SubElement(
+            world,
+            "site",
+            name="finish_line",
+            type="box",
+            pos=f"{finish_x} 0 .004",
+            size=".035 1.2 .003",
+            rgba=".45 .89 .61 1",
+        )
     if rise:
         for i, (name, start, end, level) in enumerate(stair_blocks(course)):
             z = level * rise / 2
@@ -301,11 +311,21 @@ class DepthCamera:
         return full_depth, np.asarray(self.buffer)[:: self.stride]
 
 
+def course_overlay(controller):
+    course = getattr(controller, "course", None)
+    if course and course.name == "bars":
+        return controller.draw_bars
+    if course and course.name == "circuit":
+        return controller.circuit.draw
+    return None
+
+
 @contextmanager
 def live_window(model, sensor, controller=None):
     import glfw
     from PIL import Image, ImageDraw, ImageFont
 
+    overlay = course_overlay(controller)
     title_font = ImageFont.load_default(size=21)
     label_font = ImageFont.load_default(size=16)
 
@@ -353,12 +373,8 @@ def live_window(model, sensor, controller=None):
                     width=2,
                 )
             y += image_h + 19
-        if (
-            controller is not None
-            and getattr(controller, "course", None)
-            and controller.course.name == "bars"
-        ):
-            controller.draw_bars(draw, margin, height - 60, width - 2 * margin, robot_x)
+        if overlay:
+            overlay(draw, margin, height - 60, width - 2 * margin, robot_x)
         return np.ascontiguousarray(np.asarray(panel)[::-1]).ravel()
 
     with ExitStack() as resources:
@@ -435,7 +451,16 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
     sensor = DepthCamera(walk.camera_cfg, walk.obs["depth_image"], depth_transform)
     course = getattr(args, "course", "up")
     blocks = stair_blocks(course)
-    m = scene(args.rise, course, obstacles) if obstacles else scene(args.rise, course)
+    finish_x = getattr(args, "finish_x", None)
+    finish_time = None
+    if finish_x is not None:
+        m = scene(args.rise, course, obstacles, finish_x=finish_x)
+    else:
+        m = (
+            scene(args.rise, course, obstacles)
+            if obstacles
+            else scene(args.rise, course)
+        )
     d = mujoco.MjData(m)
     joint = [m.joint(n).id for n in G1.sim_joint_names]
     qp, qv = m.jnt_qposadr[joint], m.jnt_dofadr[joint]
@@ -475,6 +500,7 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
     fall = False
     args.output.mkdir(parents=True, exist_ok=True)
     show_overhead_depth = any(box.bottom > 0 for box in obstacles)
+    overlay = course_overlay(controller) if args.video else None
     viewer = renderer = writer = None
     with ExitStack() as stack:
         if args.live:
@@ -587,6 +613,15 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
             ):
                 landed = round(d.time, 3)
             if (
+                finish_x is not None
+                and not fall
+                and all(
+                    d.site_xpos[f, 0] >= finish_x and abs(d.site_xpos[f, 1]) < 1.2
+                    for f in feet
+                )
+            ):
+                finish_time = round(d.time, 3)
+            if (
                 obstacles
                 and obstacles[0].name.startswith("bar_")
                 and (d.time < 1.0 or getattr(args, "overview", False))
@@ -642,13 +677,9 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
                         ),
                         outline="#00dcdd",
                     )
-                if (
-                    controller
-                    and getattr(controller, "course", None)
-                    and controller.course.name == "bars"
-                ):
+                if overlay:
                     draw.rectangle((0, 397, 735, 447), fill=(28, 36, 44))
-                    controller.draw_bars(draw, 18, 400, 695, x)
+                    overlay(draw, 18, 400, 695, x)
                 writer.send(im.tobytes())
             if viewer:
                 if not viewer(
@@ -656,7 +687,7 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
                 ):
                     break
                 time.sleep(max(0, DT - (time.monotonic() - start)))
-            if fall:
+            if fall or finish_time is not None:
                 break
     summary = dict(
         straight_feedback=bool(getattr(args, "straight", False)),
@@ -684,6 +715,8 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
         control_hz=50,
         physics_hz=500,
     )
+    if finish_x is not None:
+        summary.update(finish_line_x_m=finish_x, finish_line_s=finish_time)
     print(json.dumps(summary, indent=2))
     (args.output / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
 

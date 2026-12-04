@@ -1,0 +1,427 @@
+{
+  "straight_feedback": true,
+  "course": "up-down",
+  "max_abs_y_m": 0.24870797254281335,
+  "rms_y_m": 0.08743146298137731,
+  "final_yaw_deg": -0.9051661720571164,
+  "max_abs_yaw_deg": 16.528406282072655,
+  "descending_treads_contacted": [
+    "down_1",
+    "down_2",
+    "down_3",
+    "down_4",
+    "down_5"
+  ],
+  "both_feet_landed_s": 11.16,
+  "simulated_seconds": 35.24,
+  "control_steps": 1762,
+  "forward_m": 22.008,
+  "lateral_m": -0.005,
+  "pelvis_rise_m": 0.009,
+  "max_torso_tilt_deg": 14.49,
+  "fallen": false,
+  "both_feet_contacted_top_together": true,
+  "first_two_foot_top_contact_s": 6.68,
+  "steps_contacted": {
+    "left": [
+      2,
+      4,
+      6
+    ],
+    "right": [
+      1,
+      3,
+      5,
+      6
+    ]
+  },
+  "riser_m": 0.12284836402747949,
+  "tread_m": 0.3,
+  "steps": 6,
+  "command_m_s": 0.5,
+  "control_hz": 50,
+  "physics_hz": 500,
+  "finish_line_x_m": 21.93367674902752,
+  "finish_line_s": 35.24,
+  "bars": [
+    {
+      "name": "bar_1",
+      "height_cm": 5.0,
+      "start_m": 7.573868357560592,
+      "end_m": 7.661437387184363,
+      "approached": true,
+      "passed": true,
+      "passed_at_s": 13.850000000001295,
+      "clean": false,
+      "score": 1.0,
+      "contact_samples": 154,
+      "child_frames": {
+        "low": 54
+      },
+      "feet": {
+        "left": {
+          "min_over_bar_center_m": 0.03637543891690122,
+          "peak_sole_height_near_bar_m": 0.12750276638528088,
+          "peak_time_s": 13.8640000000013,
+          "foot_center_x_from_front_at_peak_m": 0.22038377743181048,
+          "first_contact": {
+            "time_s": 13.710000000001248,
+            "x_m": 7.574223687909655,
+            "height_m": 0.02869496134347898,
+            "abs_vertical_normal": 0.0,
+            "foot_point_vertical_velocity_m_s": 0.24307922101273435
+          }
+        },
+        "right": {
+          "min_over_bar_center_m": 0.08033653358481747,
+          "peak_sole_height_near_bar_m": 0.13428054348306237,
+          "peak_time_s": 13.2660000000011,
+          "foot_center_x_from_front_at_peak_m": -0.10787072394605968,
+          "first_contact": null
+        }
+      }
+    },
+    {
+      "name": "bar_2",
+      "height_cm": 14.0,
+      "start_m": 11.363312211926516,
+      "end_m": 11.420518077019839,
+      "approached": true,
+      "passed": true,
+      "passed_at_s": 19.128000000000277,
+      "clean": false,
+      "score": 1.0,
+      "contact_samples": 889,
+      "child_frames": {
+        "mid": 28
+      },
+      "feet": {
+        "left": {
+          "min_over_bar_center_m": -0.0024893835865256453,
+          "peak_sole_height_near_bar_m": 0.2472847792937219,
+          "peak_time_s": 18.478000000000637,
+          "foot_center_x_from_front_at_peak_m": -0.20022820240072825,
+          "first_contact": {
+            "time_s": 18.69200000000052,
+            "x_m": 11.420440592375414,
+            "height_m": 0.13973126910436104,
+            "abs_vertical_normal": 0.9608558473044663,
+            "foot_point_vertical_velocity_m_s": -1.4150064385335266
+          }
+        },
+        "right": {
+          "min_over_bar_center_m": 0.003099310032885716,
+          "peak_sole_height_near_bar_m": 0.1472942317045194,
+          "peak_time_s": 18.982000000000358,
+          "foot_center_x_from_front_at_peak_m": 0.06022993100154039,
+          "first_contact": null
+        }
+      }
+    },
+    {
+      "name": "bar_3",
+      "height_cm": 21.0,
+      "start_m": 15.802265006378605,
+      "end_m": 15.874570238010795,
+      "approached": true,
+      "passed": true,
+      "passed_at_s": 26.387999999996254,
+      "clean": false,
+      "score": 1.0,
+      "contact_samples": 885,
+      "child_frames": {
+        "high": 39
+      },
+      "feet": {
+        "left": {
+          "min_over_bar_center_m": 0.00039810522117203484,
+          "peak_sole_height_near_bar_m": 0.21943791648320338,
+          "peak_time_s": 25.333999999996838,
+          "foot_center_x_from_front_at_peak_m": -0.19020697334462433,
+          "first_contact": {
+            "time_s": 25.395999999996803,
+            "x_m": 15.80255122173356,
+            "height_m": 0.19612529575845372,
+            "abs_vertical_normal": 0.0,
+            "foot_point_vertical_velocity_m_s": -0.568884677136307
+          }
+        },
+        "right": {
+          "min_over_bar_center_m": 0.05125864946460376,
+          "peak_sole_height_near_bar_m": 0.2747999008916377,
+          "peak_time_s": 26.235999999996338,
+          "foot_center_x_from_front_at_peak_m": 0.12026488738810848,
+          "first_contact": {
+            "time_s": 25.803999999996577,
+            "x_m": 15.802493065161642,
+            "height_m": 0.17077691297524283,
+            "abs_vertical_normal": 0.0,
+            "foot_point_vertical_velocity_m_s": 0.28611222353255383
+          }
+        }
+      }
+    }
+  ],
+  "bar_score": 3.0,
+  "clean_bars": 0,
+  "passed_bars": 3,
+  "strict_success": false,
+  "child_switches": [
+    [
+      12.8,
+      0
+    ],
+    [
+      13.9,
+      null
+    ],
+    [
+      18.2,
+      1
+    ],
+    [
+      18.8,
+      null
+    ],
+    [
+      25.0,
+      2
+    ],
+    [
+      25.9,
+      null
+    ],
+    [
+      26.9,
+      2
+    ],
+    [
+      27.0,
+      null
+    ]
+  ],
+  "roofs": [
+    {
+      "name": "short_1",
+      "passed_at_s": 16.366,
+      "contact_samples": 0,
+      "clearance_m": 1.210499618438413,
+      "length_m": 0.3920120631158781
+    },
+    {
+      "name": "long_1",
+      "passed_at_s": 23.198,
+      "contact_samples": 25,
+      "clearance_m": 1.204679298197315,
+      "length_m": 0.9629732059502363
+    },
+    {
+      "name": "short_2",
+      "passed_at_s": 29.348,
+      "contact_samples": 0,
+      "clearance_m": 1.1726636879854822,
+      "length_m": 0.27691138693080575
+    },
+    {
+      "name": "long_2",
+      "passed_at_s": 34.092,
+      "contact_samples": 0,
+      "clearance_m": 1.1678324966616005,
+      "length_m": 0.6546451857847693
+    }
+  ],
+  "layout_seed": 2,
+  "terrain": "circuit",
+  "duck_gait": "stable",
+  "overhead_routing": "memory",
+  "mode": "learned",
+  "success": true,
+  "contacts": {
+    "bar_1": 154,
+    "bar_2": 889,
+    "long_1": 25,
+    "bar_3": 885
+  },
+  "contact_bodies": {
+    "left_ankle_roll_link": 1648,
+    "torso_link": 25,
+    "left_knee_link": 102,
+    "right_ankle_roll_link": 127,
+    "right_knee_link": 51
+  },
+  "completed": [
+    "bar_1",
+    "bar_2",
+    "bar_3",
+    "long_1",
+    "long_2",
+    "short_1",
+    "short_2"
+  ],
+  "head_clearance_m": {
+    "short_1": 0.03325718467059208,
+    "long_1": -0.0031277612004429467,
+    "short_2": 0.06161796901577682,
+    "long_2": 0.009356766232562042
+  },
+  "switches": [
+    [
+      3.2,
+      "ascend"
+    ],
+    [
+      6.9,
+      "walk"
+    ],
+    [
+      7.8,
+      "descend"
+    ],
+    [
+      11.2,
+      "walk"
+    ],
+    [
+      12.8,
+      "step_over"
+    ],
+    [
+      13.9,
+      "walk"
+    ],
+    [
+      15.34,
+      "duck"
+    ],
+    [
+      16.52,
+      "walk"
+    ],
+    [
+      18.2,
+      "step_over"
+    ],
+    [
+      18.8,
+      "walk"
+    ],
+    [
+      20.78,
+      "duck"
+    ],
+    [
+      22.08,
+      "walk"
+    ],
+    [
+      22.2,
+      "duck"
+    ],
+    [
+      23.0,
+      "walk"
+    ],
+    [
+      25.0,
+      "step_over"
+    ],
+    [
+      25.9,
+      "walk"
+    ],
+    [
+      26.9,
+      "step_over"
+    ],
+    [
+      27.0,
+      "walk"
+    ],
+    [
+      28.14,
+      "duck"
+    ],
+    [
+      29.78,
+      "walk"
+    ],
+    [
+      29.9,
+      "crouch_walk"
+    ],
+    [
+      30.0,
+      "walk"
+    ],
+    [
+      32.08,
+      "duck"
+    ],
+    [
+      33.8,
+      "walk"
+    ]
+  ],
+  "route_accuracy": 0.7675233644859814,
+  "geometry": [
+    {
+      "name": "bar_1",
+      "start": 7.573868357560592,
+      "end": 7.661437387184363,
+      "bottom": 0.0,
+      "top": 0.05,
+      "half_width": 1.2
+    },
+    {
+      "name": "short_1",
+      "start": 9.280374343785686,
+      "end": 9.672386406901564,
+      "bottom": 1.210499618438413,
+      "top": 1.3704996184384128,
+      "half_width": 1.6
+    },
+    {
+      "name": "bar_2",
+      "start": 11.363312211926516,
+      "end": 11.420518077019839,
+      "bottom": 0.0,
+      "top": 0.14,
+      "half_width": 1.2
+    },
+    {
+      "name": "long_1",
+      "start": 13.176745102949367,
+      "end": 14.139718308899603,
+      "bottom": 1.204679298197315,
+      "top": 1.3646792981973148,
+      "half_width": 1.2
+    },
+    {
+      "name": "bar_3",
+      "start": 15.802265006378605,
+      "end": 15.874570238010795,
+      "bottom": 0.0,
+      "top": 0.21,
+      "half_width": 1.2
+    },
+    {
+      "name": "short_2",
+      "start": 17.926543211941684,
+      "end": 18.20345459887249,
+      "bottom": 1.1726636879854822,
+      "top": 1.332663687985482,
+      "half_width": 1.6
+    },
+    {
+      "name": "long_2",
+      "start": 20.47903156324275,
+      "end": 21.13367674902752,
+      "bottom": 1.1678324966616005,
+      "top": 1.3278324966616004,
+      "half_width": 1.2
+    }
+  ],
+  "visual_height_margin_m": 0.03,
+  "inflated_depth_frames": 589,
+  "max_changed_depth_pixels": 1663
+}

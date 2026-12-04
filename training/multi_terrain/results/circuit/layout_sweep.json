@@ -1,0 +1,699 @@
+{
+  "mode": "learned",
+  "duck_gait": "stable",
+  "checkpoint": "training/multi_terrain/results/footfall/policy.pt",
+  "bar_heights_cm": [
+    5,
+    14,
+    21
+  ],
+  "layouts": 76,
+  "completed": 13,
+  "fallen": 63,
+  "runs": [
+    {
+      "seed": 49,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.123,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 50,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.31,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 51,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 18.16,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 52,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 12.626,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 53,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 24.188,
+      "finish_line_s": 36.86,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 54,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.319,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 55,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.192,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 56,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 22.753,
+      "finish_line_s": 28.06,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 57,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 23.021,
+      "finish_line_s": 34.16,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 58,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.818,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 59,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.639,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 60,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 15.183,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 61,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 19.112,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 62,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.733,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 63,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 18.067,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 64,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.366,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 65,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 16.329,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 66,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.6,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 67,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 21.587,
+      "finish_line_s": 30.42,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 68,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.826,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 69,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 16.236,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 70,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.864,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 71,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.59,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 72,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 16.68,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 73,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 15.462,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 74,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 15.13,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 75,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.584,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 76,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 22.789,
+      "finish_line_s": 37.84,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 77,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 18.625,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 78,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.838,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 79,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 12.592,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 80,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 22.588,
+      "finish_line_s": 34.74,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 81,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.585,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 82,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.547,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 83,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.52,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 84,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.333,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 85,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.85,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 86,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.427,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 87,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 22.018,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 88,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.049,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 89,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 20.86,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 3
+    },
+    {
+      "seed": 90,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 18.066,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 91,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.615,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 92,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 16.211,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 93,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 22.565,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 3
+    },
+    {
+      "seed": 94,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.815,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 95,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 23.86,
+      "finish_line_s": 34.52,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 96,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 15.084,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 97,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 22.216,
+      "finish_line_s": 33.1,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 98,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 18.076,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 99,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.915,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 100,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.55,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 101,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 12.81,
+      "finish_line_s": null,
+      "bars_passed": 1,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 102,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.548,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 103,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 23.377,
+      "finish_line_s": 34.94,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 104,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.811,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 105,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.64,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 106,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 12.359,
+      "finish_line_s": null,
+      "bars_passed": 1,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 107,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.772,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 108,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.917,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 109,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.529,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 110,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.509,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 111,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.429,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 112,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 18.012,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 113,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 22.829,
+      "finish_line_s": 30.46,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 114,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 22.575,
+      "finish_line_s": 36.46,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 115,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.394,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 116,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 18.089,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 117,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.476,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 118,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 23.148,
+      "finish_line_s": 35.22,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 119,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 20.561,
+      "finish_line_s": null,
+      "bars_passed": 3,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 120,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 17.305,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    },
+    {
+      "seed": 121,
+      "completed": true,
+      "fallen": false,
+      "final_pelvis_x_m": 22.777,
+      "finish_line_s": 35.74,
+      "bars_passed": 3,
+      "roofs_passed": 4
+    },
+    {
+      "seed": 122,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 14.391,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 123,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 13.79,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 1
+    },
+    {
+      "seed": 124,
+      "completed": false,
+      "fallen": true,
+      "final_pelvis_x_m": 15.001,
+      "finish_line_s": null,
+      "bars_passed": 2,
+      "roofs_passed": 2
+    }
+  ]
+}
