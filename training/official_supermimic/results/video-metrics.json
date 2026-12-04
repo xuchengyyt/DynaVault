@@ -1,0 +1,44 @@
+{
+  "straight_feedback": true,
+  "course": "up-down",
+  "max_abs_y_m": 0.0674311128572861,
+  "rms_y_m": 0.02705104329639166,
+  "final_yaw_deg": 2.0456961307150805,
+  "max_abs_yaw_deg": 2.2889813990602663,
+  "descending_treads_contacted": [
+    "down_1",
+    "down_2",
+    "down_3",
+    "down_4",
+    "down_5"
+  ],
+  "both_feet_landed_s": 11.24,
+  "simulated_seconds": 14.0,
+  "control_steps": 700,
+  "forward_m": 7.778,
+  "lateral_m": -0.041,
+  "pelvis_rise_m": 0.001,
+  "max_torso_tilt_deg": 8.81,
+  "fallen": false,
+  "both_feet_contacted_top_together": true,
+  "first_two_foot_top_contact_s": 6.68,
+  "steps_contacted": {
+    "left": [
+      2,
+      4,
+      6
+    ],
+    "right": [
+      1,
+      3,
+      5,
+      6
+    ]
+  },
+  "riser_m": 0.15,
+  "tread_m": 0.3,
+  "steps": 6,
+  "command_m_s": 0.5,
+  "control_hz": 50,
+  "physics_hz": 500
+}

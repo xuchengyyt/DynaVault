@@ -1,0 +1,10 @@
+mujoco-core==4.0.1
+numpy==2.4.2
+scipy==1.17.0
+onnxruntime==1.32.0
+PyYAML==6.0.3
+imageio-ffmpeg==0.6.0
+pillow==13.0.0
+PyOpenGL==3.1.10
+glfw==2.10.0
+absl-py==2.4.0

@@ -1,0 +1,6 @@
+{
+  "selected_onnx_max_action_difference": 1.430511474609375e-06,
+  "published_vs_selected_action_rms_on_heldout": 0.000482777482829988,
+  "official_runner_source": "src/supermimic/runners/supermimic_runner.py",
+  "official_commit": "5fb92297ab4fe3d86629d9f0c635334791bb0d5f"
+}

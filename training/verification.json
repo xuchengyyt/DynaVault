@@ -1,0 +1,44 @@
+{
+  "policy_frames": 650,
+  "onnx_max_action_error": 2.86102294921875e-06,
+  "test_term": "flat_orientation_l2 only",
+  "coefficient": -3.0,
+  "control_dt": 0.02,
+  "later_actions": "held at logged values",
+  "encoder_weights": "frozen",
+  "last_bias_step_norm": 0.001,
+  "local_dynamics": "supervised local ridge fit to perturbed MuJoCo transitions",
+  "windows": [
+    {
+      "time_s": 3.8,
+      "horizon": 4,
+      "score_forward_abs_error": 0.0,
+      "autograd_directional_derivative": 0.0013721551017940006,
+      "mujoco_central_difference": 0.0012805724940937856,
+      "relative_error": 0.06674362656268006,
+      "score_gain_after_bias_update": 1.2803635695531404e-06,
+      "actor_grad_norm": 0.018479177728295326
+    },
+    {
+      "time_s": 4.5,
+      "horizon": 4,
+      "score_forward_abs_error": 0.0,
+      "autograd_directional_derivative": 0.002103320647445665,
+      "mujoco_central_difference": 0.0019417969166529887,
+      "relative_error": 0.07679462995280124,
+      "score_gain_after_bias_update": 1.941566201649897e-06,
+      "actor_grad_norm": 0.02560010552406311
+    },
+    {
+      "time_s": 5.2,
+      "horizon": 4,
+      "score_forward_abs_error": 0.0,
+      "autograd_directional_derivative": 0.001838768424680417,
+      "mujoco_central_difference": 0.0018120580549201536,
+      "relative_error": 0.014526228208919707,
+      "score_gain_after_bias_update": 1.8094541707272538e-06,
+      "actor_grad_norm": 0.02468797005712986
+    }
+  ],
+  "world_model_fit_transitions": 3600
+}

@@ -1,0 +1,6 @@
+*.onnx binary
+*.npz binary
+*.pt binary
+*.mp4 binary
+*.stl binary
+*.STL binary

@@ -1,0 +1,13 @@
+.venv/
+.python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+replays/
+wandb/
+training/**/my_run/
+training/**/my_samples/
+core
+core.*

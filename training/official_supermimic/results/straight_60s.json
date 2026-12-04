@@ -1,0 +1,178 @@
+{
+  "guided": {
+    "straight_feedback": true,
+    "course": "up-down",
+    "max_abs_y_m": 0.0674311128572861,
+    "rms_y_m": 0.04410392888182084,
+    "final_yaw_deg": 2.018504118471564,
+    "max_abs_yaw_deg": 2.2889813990602663,
+    "descending_treads_contacted": [
+      "down_1",
+      "down_2",
+      "down_3",
+      "down_4",
+      "down_5"
+    ],
+    "both_feet_landed_s": 11.24,
+    "simulated_seconds": 60.0,
+    "control_steps": 3000,
+    "forward_m": 35.944,
+    "lateral_m": -0.041,
+    "pelvis_rise_m": -0.003,
+    "max_torso_tilt_deg": 8.81,
+    "fallen": false,
+    "both_feet_contacted_top_together": true,
+    "first_two_foot_top_contact_s": 6.68,
+    "steps_contacted": {
+      "left": [
+        2,
+        4,
+        6
+      ],
+      "right": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    "riser_m": 0.15,
+    "tread_m": 0.3,
+    "steps": 6,
+    "command_m_s": 0.5,
+    "control_hz": 50,
+    "physics_hz": 500
+  },
+  "legacy": {
+    "straight_feedback": false,
+    "course": "up-down",
+    "max_abs_y_m": 24.55794302109738,
+    "rms_y_m": 12.016363305667518,
+    "final_yaw_deg": 119.89471598612188,
+    "max_abs_yaw_deg": 119.89471598612188,
+    "descending_treads_contacted": [
+      "down_1",
+      "down_2",
+      "down_3",
+      "down_4",
+      "down_5"
+    ],
+    "both_feet_landed_s": 11.58,
+    "simulated_seconds": 60.0,
+    "control_steps": 3000,
+    "forward_m": 15.882,
+    "lateral_m": 24.558,
+    "pelvis_rise_m": -0.002,
+    "max_torso_tilt_deg": 8.6,
+    "fallen": false,
+    "both_feet_contacted_top_together": true,
+    "first_two_foot_top_contact_s": 6.82,
+    "steps_contacted": {
+      "left": [
+        2,
+        4,
+        6
+      ],
+      "right": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    "riser_m": 0.15,
+    "tread_m": 0.3,
+    "steps": 6,
+    "command_m_s": 0.5,
+    "control_hz": 50,
+    "physics_hz": 500
+  },
+  "legacy_guided": {
+    "straight_feedback": true,
+    "course": "up-down",
+    "max_abs_y_m": 0.07465940833516596,
+    "rms_y_m": 0.03881589927928903,
+    "final_yaw_deg": 2.112356465201905,
+    "max_abs_yaw_deg": 3.087228405447306,
+    "descending_treads_contacted": [
+      "down_1",
+      "down_2",
+      "down_3",
+      "down_4",
+      "down_5"
+    ],
+    "both_feet_landed_s": 11.34,
+    "simulated_seconds": 60.0,
+    "control_steps": 3000,
+    "forward_m": 35.243,
+    "lateral_m": -0.024,
+    "pelvis_rise_m": 0.016,
+    "max_torso_tilt_deg": 8.54,
+    "fallen": false,
+    "both_feet_contacted_top_together": true,
+    "first_two_foot_top_contact_s": 6.74,
+    "steps_contacted": {
+      "left": [
+        2,
+        4,
+        6
+      ],
+      "right": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    "riser_m": 0.15,
+    "tread_m": 0.3,
+    "steps": 6,
+    "command_m_s": 0.5,
+    "control_hz": 50,
+    "physics_hz": 500
+  },
+  "open": {
+    "straight_feedback": false,
+    "course": "up-down",
+    "max_abs_y_m": 3.137240242948941,
+    "rms_y_m": 1.5039406675300626,
+    "final_yaw_deg": 10.220255826880482,
+    "max_abs_yaw_deg": 10.281669385660555,
+    "descending_treads_contacted": [
+      "down_1",
+      "down_2",
+      "down_3",
+      "down_4",
+      "down_5"
+    ],
+    "both_feet_landed_s": 11.14,
+    "simulated_seconds": 60.0,
+    "control_steps": 3000,
+    "forward_m": 36.069,
+    "lateral_m": 3.137,
+    "pelvis_rise_m": 0.006,
+    "max_torso_tilt_deg": 8.6,
+    "fallen": false,
+    "both_feet_contacted_top_together": true,
+    "first_two_foot_top_contact_s": 6.52,
+    "steps_contacted": {
+      "left": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "right": [
+        2,
+        4,
+        6
+      ]
+    },
+    "riser_m": 0.15,
+    "tread_m": 0.3,
+    "steps": 6,
+    "command_m_s": 0.5,
+    "control_hz": 50,
+    "physics_hz": 500
+  }
+}

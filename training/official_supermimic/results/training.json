@@ -1,0 +1,230 @@
+{
+  "checks": {
+    "warmup_windows": 9216,
+    "amp_reference_frames": 15174,
+    "native_task_terms": 26,
+    "bootstrap_real_steps": 5200,
+    "sensor_holdout_depth_mae": 0.013643963262438774,
+    "last_warmup_state_loss": 0.034570153802633286,
+    "heldout_1step_joint_mae_rad": 0.004341408144682646,
+    "heldout_1step_root_position_error_m": 0.0016145537374541163,
+    "heldout_7step_joint_mae_rad": 0.015652988106012344,
+    "heldout_7step_root_position_error_m": 0.006438707001507282,
+    "heldout_32step_joint_mae_rad": 0.032275207340717316,
+    "heldout_32step_root_position_error_m": 0.024357860907912254
+  },
+  "updates": [
+    {
+      "Loss/state": 0.02792878821492195,
+      "Loss/root_pos": 6.654304797848454e-06,
+      "Loss/root_ori": 9.56942585617071e-06,
+      "Loss/joint_pos": 0.000330937938997522,
+      "Loss/joint_vel": 0.19731226563453674,
+      "Policy/reward": 11.900184631347656,
+      "Policy/grad_norm": 32.594791412353516,
+      "Policy/value_function": 8.706507682800293
+    },
+    {
+      "Loss/state": 0.026742158457636833,
+      "Loss/root_pos": 6.371244580805069e-06,
+      "Loss/root_ori": 8.961340427049436e-06,
+      "Loss/joint_pos": 0.00031162629602476954,
+      "Loss/joint_vel": 0.19565095007419586,
+      "Policy/reward": 12.062764167785645,
+      "Policy/grad_norm": 17.803363800048828,
+      "Policy/value_function": 9.057432174682617
+    },
+    {
+      "Loss/state": 0.023499345406889915,
+      "Loss/root_pos": 5.704163413611241e-06,
+      "Loss/root_ori": 7.774846380925737e-06,
+      "Loss/joint_pos": 0.0002732103457674384,
+      "Loss/joint_vel": 0.1722320020198822,
+      "Policy/reward": 12.117440223693848,
+      "Policy/grad_norm": 11.191972732543945,
+      "Policy/value_function": 9.18187141418457
+    },
+    {
+      "Loss/state": 0.023767657577991486,
+      "Loss/root_pos": 6.3543957367073745e-06,
+      "Loss/root_ori": 7.795914825692307e-06,
+      "Loss/joint_pos": 0.00026729999808594584,
+      "Loss/joint_vel": 0.17765164375305176,
+      "Policy/reward": 12.537853240966797,
+      "Policy/grad_norm": 13.599557876586914,
+      "Policy/value_function": 9.74777603149414
+    }
+  ],
+  "fresh": [
+    {
+      "straight_feedback": true,
+      "course": "up-down",
+      "max_abs_y_m": 0.04781116322722273,
+      "rms_y_m": 0.02109809385762927,
+      "final_yaw_deg": 1.569289965538199,
+      "max_abs_yaw_deg": 3.0801649378081914,
+      "descending_treads_contacted": [
+        "down_1",
+        "down_2",
+        "down_3",
+        "down_4",
+        "down_5"
+      ],
+      "both_feet_landed_s": 11.44,
+      "simulated_seconds": 14.0,
+      "control_steps": 700,
+      "forward_m": 7.567,
+      "lateral_m": -0.047,
+      "pelvis_rise_m": 0.015,
+      "max_torso_tilt_deg": 8.76,
+      "fallen": false,
+      "both_feet_contacted_top_together": true,
+      "first_two_foot_top_contact_s": 6.76,
+      "steps_contacted": {
+        "left": [
+          2,
+          4,
+          6
+        ],
+        "right": [
+          1,
+          3,
+          5,
+          6
+        ]
+      },
+      "riser_m": 0.13,
+      "tread_m": 0.3,
+      "steps": 6,
+      "command_m_s": 0.48,
+      "control_hz": 50,
+      "physics_hz": 500
+    },
+    {
+      "straight_feedback": true,
+      "course": "up",
+      "max_abs_y_m": 0.0699574655305364,
+      "rms_y_m": 0.026884188693562825,
+      "final_yaw_deg": 2.720686073254805,
+      "max_abs_yaw_deg": 2.793348999889628,
+      "descending_treads_contacted": [],
+      "both_feet_landed_s": null,
+      "simulated_seconds": 14.0,
+      "control_steps": 700,
+      "forward_m": 7.841,
+      "lateral_m": -0.066,
+      "pelvis_rise_m": 0.915,
+      "max_torso_tilt_deg": 9.41,
+      "fallen": false,
+      "both_feet_contacted_top_together": true,
+      "first_two_foot_top_contact_s": 6.66,
+      "steps_contacted": {
+        "left": [
+          2,
+          4,
+          6
+        ],
+        "right": [
+          1,
+          3,
+          5,
+          6
+        ]
+      },
+      "riser_m": 0.15,
+      "tread_m": 0.3,
+      "steps": 6,
+      "command_m_s": 0.5,
+      "control_hz": 50,
+      "physics_hz": 500
+    },
+    {
+      "straight_feedback": true,
+      "course": "up-down",
+      "max_abs_y_m": 0.05769955693123935,
+      "rms_y_m": 0.02714323991639786,
+      "final_yaw_deg": 0.589858062334441,
+      "max_abs_yaw_deg": 3.585055129803961,
+      "descending_treads_contacted": [
+        "down_1",
+        "down_2",
+        "down_3",
+        "down_4",
+        "down_5"
+      ],
+      "both_feet_landed_s": 10.9,
+      "simulated_seconds": 14.0,
+      "control_steps": 700,
+      "forward_m": 8.099,
+      "lateral_m": -0.037,
+      "pelvis_rise_m": 0.012,
+      "max_torso_tilt_deg": 8.68,
+      "fallen": false,
+      "both_feet_contacted_top_together": true,
+      "first_two_foot_top_contact_s": 6.36,
+      "steps_contacted": {
+        "left": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "right": [
+          2,
+          4,
+          6
+        ]
+      },
+      "riser_m": 0.16,
+      "tread_m": 0.3,
+      "steps": 6,
+      "command_m_s": 0.53,
+      "control_hz": 50,
+      "physics_hz": 500
+    },
+    {
+      "straight_feedback": true,
+      "course": "up-down",
+      "max_abs_y_m": 0.07235997322936262,
+      "rms_y_m": 0.024263350942803377,
+      "final_yaw_deg": 0.5360517120673414,
+      "max_abs_yaw_deg": 3.0154758027443154,
+      "descending_treads_contacted": [
+        "down_1",
+        "down_2",
+        "down_3",
+        "down_4",
+        "down_5"
+      ],
+      "both_feet_landed_s": 11.04,
+      "simulated_seconds": 14.0,
+      "control_steps": 700,
+      "forward_m": 7.963,
+      "lateral_m": -0.018,
+      "pelvis_rise_m": 0.015,
+      "max_torso_tilt_deg": 8.88,
+      "fallen": false,
+      "both_feet_contacted_top_together": true,
+      "first_two_foot_top_contact_s": 6.48,
+      "steps_contacted": {
+        "left": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "right": [
+          2,
+          4,
+          6
+        ]
+      },
+      "riser_m": 0.14,
+      "tread_m": 0.3,
+      "steps": 6,
+      "command_m_s": 0.51,
+      "control_hz": 50,
+      "physics_hz": 500
+    }
+  ]
+}
