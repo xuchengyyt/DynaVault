@@ -106,7 +106,15 @@ def make_bars(seed, heights_cm=None):
     return Course("bars", 0.0, tuple(boxes), 3.8 + (boxes[-1].end + 0.8) / 0.45, 0.5)
 
 
-def make_course(kind, seed):
+def make_course(kind, seed, *, duck_length=None, duck_span=None):
+    if duck_length is not None and not 0 < duck_length < 0.5:
+        raise ValueError("Short-bar length along travel must be between 0 and 0.5 m")
+    if duck_span is not None and not (np.isfinite(duck_span) and duck_span > 0):
+        raise ValueError("Short-bar lateral span must be finite and positive")
+    if (duck_length is not None or duck_span is not None) and "duck" not in kind.split(
+        "-"
+    ):
+        raise ValueError("Short-bar dimensions require a duck obstacle")
     if kind == "bars":
         return make_bars(seed)
     if kind not in KINDS:
@@ -131,11 +139,21 @@ def make_course(kind, seed):
             )
         elif name in ("duck", "crouch"):
             length = (
-                rng.uniform(0.10, 0.22) if name == "duck" else rng.uniform(0.70, 1.10)
+                rng.uniform(0.32, 0.44) if name == "duck" else rng.uniform(0.70, 1.10)
             )
+            if name == "duck" and duck_length is not None:
+                length = duck_length
+            span = (3.2 if duck_span is None else duck_span) if name == "duck" else 2.4
             clearance = rng.uniform(1.15, 1.22)
             boxes.append(
-                Box("overhead", start, start + length, clearance, clearance + 0.16)
+                Box(
+                    "overhead",
+                    start,
+                    start + length,
+                    clearance,
+                    clearance + 0.16,
+                    span / 2,
+                )
             )
         elif name not in ("flat", "stairs"):
             raise ValueError(f"Unknown terrain: {name}")

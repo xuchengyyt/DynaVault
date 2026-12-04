@@ -124,3 +124,25 @@ mt=training/multi_terrain
 .venv/bin/python "$mt/train_mid_footfall.py" "$mt/runs/bars-v1/samples" "$mt/runs/footfall"
 .venv/bin/python "$mt/evaluate_footfall.py" "$mt/runs/footfall/holdout.json" "$mt/results/bar_experts/policy.pt" "$mt/runs/footfall/mid-09.pt" --split holdout
 ```
+
+### 屈膝钻短杆与近距离视觉
+
+从仓库根目录回放同一布局：
+
+```bash
+.venv/bin/python training/multi_terrain/simulator.py --course duck --seed 439 --speed 0.5 --mode learned --live
+```
+
+短杆沿行进方向的长度现为 32–44 cm，横跨路径的总跨度为 3.2 m。可用 `--duck-length 0.40 --duck-span 3.2` 设定这两个尺寸，单位为米。沿行进方向需小于 0.5 m，长顶场景用 `--course crouch`。seed 439 的杆长从 17.4 cm 增至 39.4 cm，净高仍为 1.187 m。
+
+命令行的 `learned` 模式默认启用 `--duck-routing memory`。路由在 64×36 的原始深度图里检测横跨画面中央、下方有明显深度断层的近处悬空边缘，有观测时显示 `ROOF SEEN`。边缘出画后显示 `ROOF MEMORY`，利用关节编码器、重力方向和支撑脚运动学估计已走距离。记忆按观察到的前沿距离、0.49 m 短杆长度上界和 0.13 m 余量释放。GRU 连续 15 个控制帧选择长顶专家时，记忆也可切到持续蹲行。这是前沿触发和保守的距离估计，单次观测不能给出不可见后沿的实际位置。策略调用只需仿真中原有的深度相机和本体观测。射线的障碍物 ID 仅用于离线可见性评测。
+
+触发期间，屈膝动作残差的增益为 1.25，每个控制周期混入 40% 的新残差。两项数值用闭环开发布局校准，动作专家和 GRU 沿用原权重。加 `--duck-routing gru` 可复现加长几何上的原门控。Python 评测脚本调用 `simulator.run(..., overhead_memory=True)` 可显式启用新路由。
+
+seed 439 的原门控到距离 12 cm 才选择短杆专家。新路由在首次可见的 23 cm 处调用屈膝，从 4.20 秒出画后持续到 5.30 秒，零接触通过。动作网络裁剪后的画面全程没有杆像素。独立的 16 条短杆路线中，原门控严格通过 0 条，新版通过 13 条，2 条碰杆，1 条跌倒。三根跨栏回归保留 seed 23 的通过结果。[相机实测](results/duck_memory/visibility.png) · [录像](results/duck_memory/terrain.mp4) · [开发与独立评测](results/duck_memory/evaluation.json)
+
+要导出原杆、只加跨度、只加纵向长度及两个方向都加长时的 50 Hz 像素数与专家序列，可运行：
+
+```bash
+.venv/bin/python training/multi_terrain/duck_visibility.py /tmp/duck-visibility.json --seeds 439 --trace
+```

@@ -29,13 +29,19 @@ class MultiPolicy(nn.Module):
         return out[torch.arange(len(x), device=x.device), skill]
 
     @torch.no_grad()
+    def selected_residual(self, x, skill):
+        return self.residual(torch.from_numpy(x)[None], torch.tensor([skill]))[
+            0
+        ].numpy()
+
+    @torch.no_grad()
     def infer(self, x, feat, history, oracle):
         tick, hidden, selected = (0, None, 0) if history is None else history
         if tick % 5 == 0:
             logits, hidden = self.logits(torch.from_numpy(feat)[None, None], hidden)
             selected = int(logits[0, 0].argmax())
         skill = selected if oracle is None else oracle
-        r = self.residual(torch.from_numpy(x)[None], torch.tensor([skill]))[0].numpy()
+        r = self.selected_residual(x, skill)
         return skill, r, (tick + 1, hidden, selected)
 
 

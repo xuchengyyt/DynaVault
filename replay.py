@@ -474,6 +474,7 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
     peak_tilt = 0.0
     fall = False
     args.output.mkdir(parents=True, exist_ok=True)
+    show_overhead_depth = any(box.bottom > 0 for box in obstacles)
     viewer = renderer = writer = None
     with ExitStack() as stack:
         if args.live:
@@ -620,6 +621,27 @@ def run(args, *, obstacles=(), controller=None, depth_transform=None):
                     fill="white",
                 )
                 draw.text((593, 5), "Depth input", fill="white")
+                if show_overhead_depth:
+                    # The action encoder crops this frame. The route can use its full extent.
+                    raw = np.uint8(
+                        255 * np.clip(sensor.raw_depth / sensor.max_depth, 0, 1)
+                    )
+                    view = Image.fromarray(raw).resize(
+                        (128, 72), Image.Resampling.NEAREST
+                    )
+                    im.paste(view.convert("RGB"), (592, 125))
+                    draw.rectangle((592, 103, 719, 124), fill=(28, 36, 44))
+                    draw.text((596, 107), "Full depth (router)", fill="white")
+                    top, bottom, left, right = sensor.crop
+                    draw.rectangle(
+                        (
+                            592 + 2 * left,
+                            125 + 2 * top,
+                            592 + 2 * (sensor.w - right) - 1,
+                            125 + 2 * (sensor.h - bottom) - 1,
+                        ),
+                        outline="#00dcdd",
+                    )
                 if (
                     controller
                     and getattr(controller, "course", None)

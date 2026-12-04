@@ -78,6 +78,8 @@ class Rollout:
         self.child_switches = []
         self.bar_votes = defaultdict(Counter)
         self.camera_filter = None
+        self.overhead_memory = None
+        self.use_overhead_memory = False
 
     @property
     def display_name(self):
@@ -87,8 +89,19 @@ class Rollout:
             if self.monitors
             else ""
         )
+        cue = ""
+        if self.overhead_memory is not None:
+            if self.overhead_memory.front is not None:
+                cue = " | ROOF SEEN"
+            elif self.overhead_memory.remaining is not None:
+                cue = " | ROOF MEMORY"
         return (
-            self.mode.upper() + " | " + SKILLS[self.last_skill].upper() + child + passed
+            self.mode.upper()
+            + " | "
+            + SKILLS[self.last_skill].upper()
+            + child
+            + passed
+            + cue
         )
 
     def draw_bars(self, draw, left, top, width, robot_x):
@@ -120,6 +133,13 @@ class Rollout:
 
     def start(self, m, d, walk):
         import onnxruntime as ort
+
+        if self.use_overhead_memory and self.mode == "learned":
+            from overhead import OverheadMemory
+
+            self.overhead_memory = OverheadMemory(
+                m, sim.G1.sim_joint_names, sim.G1.joint_signs
+            )
 
         self.actor = ort.InferenceSession(
             str(V1), walk.options, providers=["CPUExecutionProvider"]
@@ -169,6 +189,14 @@ class Rollout:
             skill, residual, self.hidden = self.network.infer(
                 x, feat, self.hidden, label if self.mode == "oracle" else None
             )
+            self.proposed_skill = skill
+            if self.overhead_memory is not None:
+                routed = self.overhead_memory.select(
+                    skill, obs["joint_pos"] + policy.default, -obs["projected_gravity"]
+                )
+                if routed != skill:
+                    residual = self.network.selected_residual(x, routed)
+                    skill = routed
             if hasattr(self.network, "select_child"):
                 observation = (
                     self.camera_filter.observation
@@ -199,7 +227,15 @@ class Rollout:
         if skill != self.last_skill:
             self.route_changes.append([round(float(d.time), 2), SKILLS[skill]])
         self.last_skill = skill
-        self.offset = 0.80 * self.offset + 0.20 * residual
+        blend = 0.2
+        if (
+            self.overhead_memory is not None
+            and self.overhead_memory.remaining is not None
+            and skill in (6, 7)
+        ):
+            blend = self.overhead_memory.blend
+            residual = residual * self.overhead_memory.gain
+        self.offset = (1.0 - blend) * self.offset + blend * residual
         act = (base + self.offset + self.rng.normal(0, self.noise, 29)).astype(
             np.float32
         )
@@ -285,6 +321,7 @@ def run(
     controller=None,
     height_margin=0.03,
     overview=False,
+    overhead_memory=False,
 ):
     runner = (
         controller
@@ -297,6 +334,13 @@ def run(
         else None
     )
     runner.camera_filter = inflation
+    runner.use_overhead_memory = overhead_memory and mode == "learned"
+
+    def camera_transform(depth, up, camera):
+        if runner.overhead_memory is not None:
+            runner.overhead_memory.observe(depth, up, camera)
+        return inflation(depth, up, camera) if inflation is not None else depth
+
     if network is not None and hasattr(network, "reset_child"):
         network.reset_child()
     with TemporaryDirectory() as tmp:
@@ -316,7 +360,9 @@ def run(
                 ),
                 obstacles=course.boxes,
                 controller=runner,
-                depth_transform=inflation,
+                depth_transform=camera_transform
+                if runner.use_overhead_memory
+                else inflation,
             )
         out = json.loads((dest / "metrics.json").read_text())
     success = (
@@ -365,6 +411,9 @@ def run(
         )
     out.update(
         terrain=course.name,
+        overhead_routing=("memory" if runner.use_overhead_memory else "gru")
+        if mode == "learned"
+        else mode,
         mode=mode,
         success=bool(success),
         contacts=dict(runner.contacts),
@@ -394,6 +443,20 @@ def run(
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--course", default="step-duck")
+    p.add_argument(
+        "--duck-length",
+        type=float,
+        help="Short bar depth along travel, in meters (less than 0.5)",
+    )
+    p.add_argument(
+        "--duck-span", type=float, help="Short bar span across the path, in meters"
+    )
+    p.add_argument(
+        "--duck-routing",
+        choices=["memory", "gru"],
+        default="memory",
+        help="Use full-depth overhead cues and progress memory, or the original GRU alone",
+    )
     p.add_argument("--seed", type=int)
     p.add_argument(
         "--demo-bars",
@@ -451,13 +514,19 @@ if __name__ == "__main__":
         net = load_policy(a.checkpoint)
     if a.video and not a.output:
         p.error("--video requires --output")
+    if (
+        a.duck_length is not None or a.duck_span is not None
+    ) and "duck" not in a.course.split("-"):
+        p.error("Short-bar dimensions require a duck obstacle")
     if a.bar_heights_cm and a.course != "bars":
         p.error("--bar-heights-cm requires --course bars")
     try:
         course = (
             make_bars(a.seed, a.bar_heights_cm)
             if a.course == "bars"
-            else make_course(a.course, a.seed)
+            else make_course(
+                a.course, a.seed, duck_length=a.duck_length, duck_span=a.duck_span
+            )
         )
     except ValueError as exc:
         p.error(str(exc))
@@ -474,5 +543,6 @@ if __name__ == "__main__":
         output=a.output,
         height_margin=a.hurdle_height_margin,
         overview=a.overview,
+        overhead_memory=a.duck_routing == "memory",
     )
     print(json.dumps(out, indent=2))
