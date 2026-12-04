@@ -1,0 +1,89 @@
+{
+  "seed": 1481,
+  "horizon": 36,
+  "physical_transitions": 10930,
+  "mid_starts": 825,
+  "updates": [
+    {
+      "Policy/reward": 5.859613418579102,
+      "Policy/grad_norm": 30.370248794555664,
+      "Policy/value_function": 3.2519423961639404
+    },
+    {
+      "Policy/reward": 6.291062355041504,
+      "Policy/grad_norm": 36.55046463012695,
+      "Policy/value_function": 3.202098846435547
+    },
+    {
+      "Policy/reward": 7.788703918457031,
+      "Policy/grad_norm": 34.96359634399414,
+      "Policy/value_function": 2.8735761642456055
+    },
+    {
+      "Policy/reward": 10.386610984802246,
+      "Policy/grad_norm": 35.145050048828125,
+      "Policy/value_function": 3.379863739013672
+    },
+    {
+      "Policy/reward": 11.93040657043457,
+      "Policy/grad_norm": 32.74788284301758,
+      "Policy/value_function": 3.913799285888672
+    },
+    {
+      "Policy/reward": 13.153044700622559,
+      "Policy/grad_norm": 35.39174270629883,
+      "Policy/value_function": 3.4465091228485107
+    },
+    {
+      "Policy/reward": 14.357157707214355,
+      "Policy/grad_norm": 30.097341537475586,
+      "Policy/value_function": 4.125776767730713
+    },
+    {
+      "Policy/reward": 17.44171905517578,
+      "Policy/grad_norm": 43.829437255859375,
+      "Policy/value_function": 2.9918603897094727
+    },
+    {
+      "Policy/reward": 20.148618698120117,
+      "Policy/grad_norm": 48.7880744934082,
+      "Policy/value_function": 2.9473564624786377
+    },
+    {
+      "Policy/reward": 21.68229866027832,
+      "Policy/grad_norm": 31.95939826965332,
+      "Policy/value_function": 4.733170032501221
+    },
+    {
+      "Policy/reward": 23.168554306030273,
+      "Policy/grad_norm": 73.27308654785156,
+      "Policy/value_function": 4.1007771492004395
+    },
+    {
+      "Policy/reward": 25.003293991088867,
+      "Policy/grad_norm": 69.82308197021484,
+      "Policy/value_function": 3.6087467670440674
+    },
+    {
+      "Policy/reward": 26.46329116821289,
+      "Policy/grad_norm": 51.13493347167969,
+      "Policy/value_function": 3.7363078594207764
+    },
+    {
+      "Policy/reward": 24.892789840698242,
+      "Policy/grad_norm": 52.09280776977539,
+      "Policy/value_function": 4.175925254821777
+    },
+    {
+      "Policy/reward": 26.23932456970215,
+      "Policy/grad_norm": 91.1099624633789,
+      "Policy/value_function": 3.548079490661621
+    },
+    {
+      "Policy/reward": 25.702802658081055,
+      "Policy/grad_norm": 45.9984245300293,
+      "Policy/value_function": 3.8628034591674805
+    }
+  ],
+  "mid_delta_l2": 0.8413954377174377
+}

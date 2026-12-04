@@ -107,3 +107,20 @@ out="$mt/runs/reproduction"
 种子 439 的实体矮栏高 6.61 cm。相机门控下，视觉增加 10 cm 时，右脚足底峰值为 15.70 cm。达到峰值时脚部中心还在栏前约 18.7 cm，约 0.22 秒后右脚下降并触及栏的上沿。[回放录像](results/step439-height10/terrain.mp4) · [单次接触记录](results/step439-height10/metrics.json) · [配对试验结果](results/hurdle_height.json)
 
 复跑整组对照可执行 `.venv/bin/python training/multi_terrain/benchmark_hurdle_height.py /tmp/dynavault-hurdle-height.json`。
+
+### 中栏第一步落点重训
+
+`./run.sh --bars --live` 默认加载 `results/footfall/policy.pt`。种子 23 的三根栏依次高 5、21、14 cm。旧版左脚在第三根栏前沿挂住，又落回栏前。新版先用左脚踏稳栏顶，再把右脚迈过去。原版可用 `./run.sh --bars --live --checkpoint training/multi_terrain/results/bar_experts/policy.pt` 对照。
+
+这轮只优化第 04 类的中栏子专家。世界模型预测脚的位置、竖直速度和支撑力。当前脚掌仍主要在栏前时，足尖靠近前沿并低位下落或承重会扣分。脚掌中心进入栏顶或栏后落地区后开始承重会加分。训练沿用 10,930 个 MuJoCo 转移，抽取 825 个中栏起始状态，在 SuperMimic 中每次向前展开 36 步，执行 16 轮动作优化。开发集选中第 9 轮权重。Hiking 原有的任务奖励、速度指令、AMP 和 3 cm 视觉膨胀继续使用。
+
+实测从最先到达栏前沿的脚尖开始追踪同一只脚。脚与地面或栏顶产生连续 3 个控制采样、每次超过 35 N 的近竖直法向支撑，算首次持续承重。此时脚部碰撞体中心位于栏前沿或更前方，记第一步落点成功。16 条独立路线有 12 次实际到达中栏，第一步落点成功从 4 次增至 7 次，中栏最终通过从 9 次增至 11 次。原 8 条六栏路线中，逐栏通过从 17/48 增至 18/48，完整跑完均为 0/8。[配对评测及录像路线落点](results/footfall/evaluation.json)
+
+从仓库根目录复现本轮训练与独立评测：
+
+```bash
+mt=training/multi_terrain
+.venv/bin/python "$mt/sample_bars.py" "$mt/runs/bars-v1/samples"  # 已有样本可跳过
+.venv/bin/python "$mt/train_mid_footfall.py" "$mt/runs/bars-v1/samples" "$mt/runs/footfall"
+.venv/bin/python "$mt/evaluate_footfall.py" "$mt/runs/footfall/holdout.json" "$mt/results/bar_experts/policy.pt" "$mt/runs/footfall/mid-09.pt" --split holdout
+```

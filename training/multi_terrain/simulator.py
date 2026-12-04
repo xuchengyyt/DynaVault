@@ -422,7 +422,7 @@ if __name__ == "__main__":
         help="Ordered physical heights for the bars course",
     )
     p.add_argument(
-        "--checkpoint", type=Path, default=HERE / "results/bar_experts/policy.pt"
+        "--checkpoint", type=Path, default=HERE / "results/footfall/policy.pt"
     )
     p.add_argument("--output", type=Path)
     p.add_argument("--overview", action="store_true", help="Keep all bars in view")
