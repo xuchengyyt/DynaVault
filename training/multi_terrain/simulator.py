@@ -80,6 +80,8 @@ class Rollout:
         self.camera_filter = None
         self.overhead_memory = None
         self.use_overhead_memory = False
+        self.duck_config = None
+        self.duck_gait = None
 
     @property
     def display_name(self):
@@ -141,6 +143,12 @@ class Rollout:
                 m, sim.G1.sim_joint_names, sim.G1.joint_signs
             )
 
+        if self.duck_config is not None:
+            from duck_gait import DuckGait
+
+            self.duck_gait = DuckGait(
+                m, sim.G1.sim_joint_names, sim.G1.joint_signs, self.duck_config
+            )
         self.actor = ort.InferenceSession(
             str(V1), walk.options, providers=["CPUExecutionProvider"]
         )
@@ -182,7 +190,6 @@ class Rollout:
 
     def action(self, m, d, policy, obs, frames, full):
         x = policy.actor_input(obs, frames)[0]
-        base = self.actor.run(None, {self.actor.get_inputs()[0].name: x[None]})[0][0]
         feat = gate_features(x, full)
         label = self.course.label(d.qpos[0])
         if self.mode in ("learned", "oracle"):
@@ -197,6 +204,21 @@ class Rollout:
                 if routed != skill:
                     residual = self.network.selected_residual(x, routed)
                     skill = routed
+            if self.duck_gait is not None and self.duck_gait.engage(
+                skill, self.overhead_memory, obs, policy
+            ):
+                edge = (
+                    self.overhead_memory.edge_height
+                    if self.overhead_memory is not None
+                    else None
+                )
+                speed = self.duck_gait.command(skill, obs, policy, sim.DT, edge)
+                if speed != obs["velocity_commands"][0]:
+                    self.duck_gait.replace_speed(policy, x, speed)
+                    cmd = obs["velocity_commands"].copy()
+                    cmd[0] = speed
+                    obs = dict(obs, velocity_commands=cmd)
+                    residual = self.network.selected_residual(x, skill)
             if hasattr(self.network, "select_child"):
                 observation = (
                     self.camera_filter.observation
@@ -224,11 +246,19 @@ class Rollout:
             skill, residual = label, teacher_residual(label, policy, obs)
         else:
             skill, residual = 0, np.zeros(29, np.float32)
+        base = self.actor.run(None, {self.actor.get_inputs()[0].name: x[None]})[0][0]
         if skill != self.last_skill:
             self.route_changes.append([round(float(d.time), 2), SKILLS[skill]])
         self.last_skill = skill
         blend = 0.2
         if (
+            skill == 6
+            and self.duck_gait is not None
+            and self.duck_gait.speed is not None
+        ):
+            blend = 0.4
+            residual = self.duck_gait.crouch_residual(residual, policy)
+        elif (
             self.overhead_memory is not None
             and self.overhead_memory.remaining is not None
             and skill in (6, 7)
@@ -322,6 +352,7 @@ def run(
     height_margin=0.03,
     overview=False,
     overhead_memory=False,
+    duck_gait=None,
 ):
     runner = (
         controller
@@ -333,6 +364,7 @@ def run(
         if height_margin or hasattr(network, "select_child")
         else None
     )
+    runner.duck_config = duck_gait if mode == "learned" and overhead_memory else None
     runner.camera_filter = inflation
     runner.use_overhead_memory = overhead_memory and mode == "learned"
 
@@ -411,6 +443,7 @@ def run(
         )
     out.update(
         terrain=course.name,
+        duck_gait="stable" if runner.duck_config is not None else "legacy",
         overhead_routing=("memory" if runner.use_overhead_memory else "gru")
         if mode == "learned"
         else mode,
@@ -443,6 +476,12 @@ def run(
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--course", default="step-duck")
+    p.add_argument(
+        "--duck-gait",
+        choices=["stable", "legacy"],
+        default="legacy",
+        help="Short-bar gait during learned visual-memory routing",
+    )
     p.add_argument(
         "--duck-length",
         type=float,
@@ -534,6 +573,8 @@ if __name__ == "__main__":
         if not 0 < a.speed <= 1:
             p.error("--speed must be in (0,1] m/s")
         course = replace(course, speed=a.speed)
+    from duck_gait import DuckGaitConfig
+
     out, _ = run(
         course,
         a.mode,
@@ -544,5 +585,6 @@ if __name__ == "__main__":
         height_margin=a.hurdle_height_margin,
         overview=a.overview,
         overhead_memory=a.duck_routing == "memory",
+        duck_gait=DuckGaitConfig() if a.duck_gait == "stable" else None,
     )
     print(json.dumps(out, indent=2))

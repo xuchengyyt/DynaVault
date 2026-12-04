@@ -146,3 +146,28 @@ seed 439 的原门控到距离 12 cm 才选择短杆专家。新路由在首次�
 ```bash
 .venv/bin/python training/multi_terrain/duck_visibility.py /tmp/duck-visibility.json --seeds 439 --trace
 ```
+
+### 第 07 类屈膝钻短杆的低重心减速实验
+
+从仓库根目录运行。实验保留上一版视觉记忆路由，使用原来的 0.5 m/s 外部指令：
+
+```bash
+.venv/bin/python training/multi_terrain/simulator.py --course duck --seed 439 --speed 0.5 --mode learned --duck-gait stable --live
+```
+
+`--duck-gait legacy` 是相同路由下的原步态，也是默认选项。新版在相机确认悬杆且 MoE 调用短杆屈膝后启动。基于关节编码器、IMU 重力方向和近地脚的运动学估计全身重心高度与前进速度。估计重心低于 0.66 m 时，减速分支把内部前进指令降下来，实际速度过快时允许短暂反向制动。根据重心上升趋势和视觉估计的头顶净空调节屈膝幅度，在两个膝关节的平均角度恢复到 1.1 rad 以下后再以 0.4 m/s² 恢复速度指令。外部速度和内部门控指令与实测重心速度分别解释。
+
+用 96 个布局各试验三种制动强度，按跌倒、碰杆、未完成、重心速度及躯干角速度计算各次实际回放代价。划分规则在入杆时根据右膝角度和角速度确定一次。右膝接近伸直时沿用原步态，其他相位选择中等或较强的制动。12 个额外布局用于选定规则。动作网络和上层 MoE 使用现有权重，动力学仿真的真实位姿和接触数据只用于这里的稳定性评测。
+
+32 条新布局上，新旧版本均严格通过 28 条、跌倒 0 次，碰杆的布局数为旧版 4 条、新版 2 条。各布局先计算本次路线指标，再对 32 条路线等权平均。实测重心低于 0.55 m 时的平均前进速度从 1.07 降到 0.72 m/s，出杆恢复段峰值速度从 1.72 降到 0.79 m/s。速度仍会超过 0.5 m/s。在地面和足底滑动摩擦系数均降至原值 70% 的另一组 12 条路线上，原版严格通过 9 条，新版 8 条，各有 0 次跌倒。
+
+`stable` 仅用于显式启用的仿真。seed 23 跨栏、seed 439 平地和楼梯的回归轨迹与原版一致。在长顶 seed 439 上，路由也会先调用第 07 类，显式使用 `stable` 会碰顶；长顶和混合线路保留默认步态。[等速播放对比](results/duck_stable/comparison.mp4) · [逐路线实测](results/duck_stable/evaluation.json)
+
+可从仓库根目录复现配对评测与入杆规则拟合：
+
+```bash
+mt=training/multi_terrain
+.venv/bin/python "$mt/duck_stability_eval.py" /tmp/short-duck-test.jsonl --seeds $(seq 81013 113 84516)
+.venv/bin/python "$mt/duck_stability_eval.py" /tmp/short-duck-train.jsonl --profiles legacy moderate strong --seeds $(seq 31013 113 41748)
+.venv/bin/python "$mt/calibrate_duck_braking.py" /tmp/short-duck-train.jsonl
+```

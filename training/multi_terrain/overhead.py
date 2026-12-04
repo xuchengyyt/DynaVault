@@ -4,7 +4,7 @@ import mujoco
 import numpy as np
 
 
-def overhead_front(depth, up, rays, offset):
+def overhead_edge(depth, up, rays, offset):
     # Look for a suspended near surface with farther returns immediately below.
     # Use pixel depths and calibration only; no segmentation or obstacle labels.
     z = (rays @ up) * depth
@@ -19,8 +19,13 @@ def overhead_front(depth, up, rays, offset):
     r, c = np.nonzero(edge)
     forward = np.array([1.0, 0.0, 0.0]) - up * up[0]
     forward /= max(np.linalg.norm(forward), 0.01)
-    x = (rays[r, c] * depth[r, c, None] + offset) @ forward
-    return float(np.median(x))
+    points = rays[r, c] * depth[r, c, None] + offset
+    return float(np.median(points @ forward)), float(np.median(points @ up))
+
+
+def overhead_front(depth, up, rays, offset):
+    edge = overhead_edge(depth, up, rays, offset)
+    return edge[0] if edge is not None else None
 
 
 class OverheadMemory:
@@ -38,13 +43,15 @@ class OverheadMemory:
         self.previous = None
         self.remaining = None
         self.front = None
+        self.edge_height = None
         self.long_frames = 0
         self.long = False
 
     def observe(self, depth, up, camera):
         if self.rays is None:
             self.rays = (camera.dirs * camera.norm[:, None]).reshape(*depth.shape, 3)
-        self.front = overhead_front(depth, up, self.rays, camera.offset)
+        edge = overhead_edge(depth, up, self.rays, camera.offset)
+        self.front, self.edge_height = edge if edge is not None else (None, None)
 
     def progress(self, angles, up):
         self.fk.qpos[self.joints] = angles * self.signs
